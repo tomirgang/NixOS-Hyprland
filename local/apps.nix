@@ -114,15 +114,18 @@ in {
     enable = true;
     drivers = [pkgs.brlaser];
   };
-  # Brother DCP-1612W (reports itself as DCP-1610W series) over WLAN. The
-  # mDNS name follows the MAC address and survives a DHCP address change.
-  # Raw socket on port 9100: the IPP service on port 631 answers /ipp/print
-  # with 404 despite advertising it via mDNS (rp=ipp/print).
+  # Brother DCP-1612W (reports itself as DCP-1610W series) over WLAN.
+  # Raw socket on port 9100 (_pdl-datastream): the IPP service on port 631
+  # answers /ipp/print with 404 despite advertising it via mDNS (rp=ipp/print).
+  # The dnssd backend resolves the service through Avahi on every job and
+  # survives a DHCP address change. A socket:// URI with the .local hostname
+  # goes through NSS instead; after one failed mDNS lookup (cause unclear)
+  # the backend hung in "Unable to locate printer" and never connected.
   hardware.printers.ensurePrinters = [
     {
       name = "Brother_DCP-1612W";
       description = "Brother DCP-1612W";
-      deviceUri = "socket://BRNF889D2DD4E78.local:9100";
+      deviceUri = "dnssd://Brother%20DCP-1610W%20series._pdl-datastream._tcp.local/?uuid=e3248000-80ce-11db-8000-f889d2dd4e78";
       model = "drv:///brlaser.drv/br1610.ppd";
       ppdOptions.PageSize = "A4";
     }
