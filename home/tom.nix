@@ -187,6 +187,7 @@ in {
     zathura
     kdePackages.okular
     pdfarranger
+    evince
 
     # Android
     android-tools
