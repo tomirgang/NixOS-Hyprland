@@ -43,6 +43,10 @@ in {
         wifi = {
           mode = "infrastructure";
           ssid = "FritzLanIrgang";
+          # 5 GHz only: on 2.4 GHz (channel 1, shared with a neighbour network)
+          # the Fritzbox sent to the laptop mostly at HE-MCS 0 (3.6 Mbit/s)
+          # with 45 % TX retries (measured 2026-12-06).
+          band = "a";
         };
         wifi-security = {
           key-mgmt = "wpa-psk";
