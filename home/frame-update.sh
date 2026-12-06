@@ -23,33 +23,11 @@ for arg in "$@"; do
   esac
 done
 
-# Confirmed findings to SecObserve (infra2.0, ADR-0049) as CycloneDX, written
-# by scan_system. The file name must stay: SecObserve keeps observations per
-# file name. Only reachable at home; the token is encrypted to the OpenPGP key
-# and asks for PIN and touch.
-upload_findings() {
-  local url=https://secobserve.think.do9ita.de
-  local token="$HOME/.config/secobserve/upload-token.gpg"
-  [ -f "$token" ] || { echo "==> no $token, skipping the upload"; return 0; }
-  curl --fail --silent --max-time 5 --output /dev/null "$url/api/status/health/" \
-    || { echo "==> SecObserve not reachable, skipping the upload"; return 0; }
-  [ -s "$state/frame.vulnix.cdx.json" ] || { echo "==> no CycloneDX report, skipping the upload"; return 0; }
-  gpg --quiet --decrypt "$token" | sed 's/^/Authorization: APIToken /' \
-    | curl --fail --silent --show-error --max-time 300 \
-      --header @- \
-      --form "file=@$state/frame.vulnix.cdx.json" \
-      --form product_name=host-frame \
-      --form service=frame \
-      --output /dev/null \
-      "$url/api/import/file_upload_observations_by_name/"
-  echo "==> confirmed findings uploaded to SecObserve"
-}
-
 # vulnxscan (sbomnix) runs vulnix, grype and OSV on the runtime closure and
 # applies the whitelist from the repo (no rebuild needed for new entries).
 # vulnxscan-report keeps only confirmed findings (vulnix or OSV, or two
-# scanners agree), compares with the previous scan and writes the CycloneDX
-# report for SecObserve. Results stay in $state for manual analysis.
+# scanners agree) and compares with the previous scan. Results stay in $state
+# for manual analysis.
 scan_system() {
   local tmp rc=0
   mkdir -p "$state"
@@ -60,8 +38,7 @@ scan_system() {
     --out "$state/vulns.csv") > "$state/vulnxscan.log" 2>&1 || rc=$?
   rm -rf "$tmp"
   [ "$rc" -eq 0 ] || return "$rc"
-  python3 -I "$VULNXSCAN_REPORT" report "$state/vulns.csv" "$state/vulns.prev.csv" \
-    "$state/frame.vulnix.cdx.json" frame
+  python3 -I "$VULNXSCAN_REPORT" report "$state/vulns.csv" "$state/vulns.prev.csv"
 }
 
 # --claude: pre-assessment of new confirmed findings with Claude Code (claude
@@ -127,7 +104,6 @@ release_hint || true
 if [ "$scan" -eq 1 ]; then
   echo "==> vulnxscan /run/current-system (vulnix, grype, OSV; takes a few minutes)"
   if scan_system; then
-    upload_findings || echo "==> upload to SecObserve failed, the scan above stands" >&2
     if [ "$claude" -eq 1 ]; then assess_findings; fi
   else
     echo "==> vulnxscan failed, see $state/vulnxscan.log" >&2

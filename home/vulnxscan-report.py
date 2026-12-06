@@ -1,10 +1,10 @@
 # vulnxscan-report: summary of a vulnxscan CSV for frame-update.
-#   vulnxscan-report.py report VULNS_CSV PREV_CSV CDX_OUT HOST
+#   vulnxscan-report.py report VULNS_CSV PREV_CSV
 #   vulnxscan-report.py assess STATE_DIR   (frame-update --claude)
 # Confidence filter: a finding counts as confirmed when vulnix or OSV reports
 # it, or at least two scanners agree. grype-only findings come from CPE name
 # matching (e.g. 2009 Thunderbird CVEs on 159.0) and stay in the CSV only.
-# Whitelisted rows (whitelist column true) are dropped from report and upload.
+# Whitelisted rows (whitelist column true) are dropped from the report.
 import csv
 import json
 import os
@@ -43,58 +43,12 @@ def key(row):
     return (row["vuln_id"], row["package"], row["version_local"])
 
 
-def severity(s):
-    if s >= 9:
-        return "critical"
-    if s >= 7:
-        return "high"
-    if s >= 4:
-        return "medium"
-    return "low" if s > 0 else "unknown"
-
-
 def line(row):
     scanners = "+".join(n for n in ("vulnix", "grype", "osv") if row.get(n) == "1")
     return f"  {score(row):4.1f}  {row['vuln_id']:<20} {row['package']} {row['version_local']}  [{scanners}]"
 
 
-def cyclonedx(rows, host):
-    comps = {}
-    vulns = []
-    for r in rows:
-        ref = f"{r['package']}@{r['version_local']}"
-        comps[ref] = {
-            "type": "library",
-            "bom-ref": ref,
-            "name": r["package"],
-            "version": r["version_local"],
-            "purl": f"pkg:nix/{r['package']}@{r['version_local']}",
-        }
-        s = score(r)
-        vulns.append({
-            "id": r["vuln_id"],
-            "ratings": [{"method": "CVSSv31", "score": s, "severity": severity(s)}] if s else [],
-            "properties": [
-                {"name": "vulnxscan:scanners", "value": r.get("sum", "")},
-                {"name": "vulnxscan:sources", "value": ",".join(
-                    n for n in ("vulnix", "grype", "osv") if r.get(n) == "1")},
-            ],
-            "affects": [{"ref": ref}],
-        })
-    return {
-        "bomFormat": "CycloneDX",
-        "specVersion": "1.6",
-        "version": 1,
-        "metadata": {
-            "tools": {"components": [{"type": "application", "name": "vulnxscan"}]},
-            "component": {"type": "operating-system", "name": host},
-        },
-        "components": list(comps.values()),
-        "vulnerabilities": vulns,
-    }
-
-
-def report(cur_path, prev_path, cdx_out, host):
+def report(cur_path, prev_path):
     rows = load(cur_path)
     if rows is None:
         sys.exit(f"{cur_path} missing")
@@ -113,12 +67,10 @@ def report(cur_path, prev_path, cdx_out, host):
     print(f"==> top {min(TOP, len(good))} confirmed by score (full list: {cur_path})")
     for r in good[:TOP]:
         print(line(r))
-    with open(cdx_out, "w") as f:
-        json.dump(cyclonedx(good, host), f)
 
 
 # Pre-assessment with Claude Code (frame-update --claude). Annotation only:
-# nothing is whitelisted or uploaded automatically. Findings already assessed
+# nothing is whitelisted automatically. Findings already assessed
 # (claude-assessment.json) are skipped, so a run only sends new findings.
 # Sent to the API: CVE ids, package names and versions, OSV texts, names of
 # running services and listening sockets of this host.
@@ -278,12 +230,12 @@ def assess(state):
 
 def main():
     args = sys.argv[1:]
-    if len(args) == 5 and args[0] == "report":
+    if len(args) == 3 and args[0] == "report":
         report(*args[1:])
     elif len(args) == 2 and args[0] == "assess":
         assess(args[1])
     else:
-        sys.exit("usage: vulnxscan-report.py report VULNS_CSV PREV_CSV CDX_OUT HOST\n"
+        sys.exit("usage: vulnxscan-report.py report VULNS_CSV PREV_CSV\n"
                  "       vulnxscan-report.py assess STATE_DIR")
 
 
