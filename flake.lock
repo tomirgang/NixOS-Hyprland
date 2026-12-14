@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796921904,
-        "narHash": "sha256-l0bdEvkfY54/j8hHJWEAx4ULRaMy6pa6tqCd4e0XcZQ=",
+        "lastModified": 1797122372,
+        "narHash": "sha256-0OZNCgA938uS5lKOjlNYugADeDWN2Om9yZgM5kZEBaQ=",
         "ref": "refs/heads/main",
-        "rev": "45c3f1a4e1b0593464023fc3922cb5bb781086dc",
-        "revCount": 13,
+        "rev": "b5dee429a3d28c5b35b387df5e50f76e0cb1dc8c",
+        "revCount": 15,
         "type": "git",
         "url": "https://justaguy.dev/drew/butterpal"
       },
@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796716074,
-        "narHash": "sha256-wGhwTKDAGrrQGbSApViwkp7FnvUweOaAm3gepWjGTUI=",
+        "lastModified": 1797101413,
+        "narHash": "sha256-CoGbZF4Rl45NFd4RwRqWKV6umN0Ua4h/yDI7d9tCxew=",
         "owner": "catppuccin",
         "repo": "nix",
-        "rev": "7a08da8dcaba5ac932ac3365a5dec0be3c594b70",
+        "rev": "d2b653be78294630715f2a638485fceb24e392a6",
         "type": "github"
       },
       "original": {
@@ -152,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796921904,
-        "narHash": "sha256-M60DyCF8YrI4Q3/m8ct/B3XseNbUrnqZYl4ewgJXsoQ=",
+        "lastModified": 1797019452,
+        "narHash": "sha256-E20cJmTyRXpynooyBxa6IYtlF5DLW6kgfnDtKBdCacY=",
         "ref": "refs/heads/main",
-        "rev": "748a2a66ddc667660846c5355830f6ef52129c91",
-        "revCount": 27,
+        "rev": "c20ddc981a1e46d1b457d8c84a81c59fac2747b7",
+        "revCount": 34,
         "type": "git",
         "url": "https://justaguy.dev/drew/ghee"
       },
@@ -172,11 +172,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -189,11 +189,11 @@
     "hyprmod-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796403356,
-        "narHash": "sha256-iSMUmuEobtT7V5rARofkDRk9RVyS4Gch4tKGy+TSba0=",
+        "lastModified": 1797074406,
+        "narHash": "sha256-rpAzRrcXLg8B0cWgUw8LgWpO2PhgJ2Yp8p40P0M5Ovo=",
         "owner": "BlueManCZ",
         "repo": "hyprmod",
-        "rev": "4a7ce3cf920b277c7a48ba4891ade75785534eed",
+        "rev": "6b81f5ec8a78dd2649dd2dff5f8040e2c78da744",
         "type": "github"
       },
       "original": {
@@ -230,11 +230,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796906369,
-        "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
+        "lastModified": 1797081500,
+        "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "0837393fc236f9decb96b58db40e637cef852410",
+        "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
         "type": "github"
       },
       "original": {
@@ -275,11 +275,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -410,11 +410,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796767556,
-        "narHash": "sha256-VhaT5Bc/VtNfXi5Bqy1Dj3zzIVzAvgyZgYAXD06gAT0=",
+        "lastModified": 1797006865,
+        "narHash": "sha256-nLSYwV0n3lexgcA67nP1pPP0WDMaiV6vWQ9g7fgUrOM=",
         "owner": "alexays",
         "repo": "waybar",
-        "rev": "96cfff67dbdcec8547baad819640078d849c26d6",
+        "rev": "5be86bc23f09cb9ae8d73cff5c56aa50c669e1cc",
         "type": "github"
       },
       "original": {
