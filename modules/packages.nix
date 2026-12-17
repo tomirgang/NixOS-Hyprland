@@ -196,20 +196,7 @@
     # cpu-x
     cyme # list USB devices - very handy
     gdu # Dusk usage
-    # system monitor tool; python-jose (CVE-2026-120459) is optional and only
-    # needed for JWT auth of the REST API, so it is dropped here
-    (glances.overridePythonAttrs (old: {
-      dependencies = builtins.filter (d: (d.pname or "") != "python-jose") old.dependencies;
-      # The override forces a local build; these tests spawn a Glances server
-      # and query it before it listens (timing race in the sandbox).
-      disabledTestPaths =
-        (old.disabledTestPaths or [])
-        ++ [
-          "tests/test_browser_restful.py"
-          "tests/test_restful.py"
-          "tests/test_xmlrpc.py"
-        ];
-    }))
+    glances # system monitor tool
     gping # Graphical ping tool
     htop # system monitor tool
     # hyfetch
