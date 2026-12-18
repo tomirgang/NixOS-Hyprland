@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797122372,
-        "narHash": "sha256-0OZNCgA938uS5lKOjlNYugADeDWN2Om9yZgM5kZEBaQ=",
+        "lastModified": 1797532700,
+        "narHash": "sha256-KtQWrootvAsaZdIkfuRSdylRg50CP9QkuAwh8LIni3w=",
         "ref": "refs/heads/main",
-        "rev": "b5dee429a3d28c5b35b387df5e50f76e0cb1dc8c",
-        "revCount": 15,
+        "rev": "d0c84c58e6235be272d04f25f5824c27a2975f04",
+        "revCount": 16,
         "type": "git",
         "url": "https://justaguy.dev/drew/butterpal"
       },
@@ -152,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797019452,
-        "narHash": "sha256-E20cJmTyRXpynooyBxa6IYtlF5DLW6kgfnDtKBdCacY=",
+        "lastModified": 1797532694,
+        "narHash": "sha256-rrc0I5ervGr8mEQGvdVa/4zXpUk4mfKYHe6+ynqBs2o=",
         "ref": "refs/heads/main",
-        "rev": "c20ddc981a1e46d1b457d8c84a81c59fac2747b7",
-        "revCount": 34,
+        "rev": "e9e113f99a47675d5c04d286a4f958f46741f84e",
+        "revCount": 35,
         "type": "git",
         "url": "https://justaguy.dev/drew/ghee"
       },
@@ -275,11 +275,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
