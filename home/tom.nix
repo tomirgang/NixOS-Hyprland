@@ -28,6 +28,7 @@
 in {
   imports = [
     ../modules/home/hyprland.nix
+    ./ai.nix
   ];
 
   programs.bash = {
