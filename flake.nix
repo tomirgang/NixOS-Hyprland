@@ -96,6 +96,7 @@
     # rtk and framework-control come from nixpkgs.
     localOverlay = final: prev: {
       lean-ctx = final.callPackage ./pkgs/lean-ctx.nix {};
+      vibe = final.callPackage ./pkgs/vibe.nix {};
     };
 
     pkgs = import nixpkgs {

@@ -32,7 +32,12 @@
   #   GOOSE_MODEL=qwen3:30b-a3b goose session
   # gpt-oss:20b as default: reliable tool calls and enough free RAM headroom.
   # gemma3 and qwen2.5-coder have no tool support in Ollama, unusable here.
-  environment.systemPackages = [pkgs.goose-cli];
+  environment.systemPackages = [
+    pkgs.goose-cli
+    # Vibe: offline transcription with speaker diarization (pkgs/vibe.nix).
+    # Independent of Ollama, runs whisper.cpp itself (CPU or Vulkan).
+    pkgs.vibe
+  ];
   environment.sessionVariables = {
     GOOSE_PROVIDER = "ollama";
     GOOSE_MODEL = "gpt-oss:20b";
