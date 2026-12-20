@@ -144,6 +144,7 @@
             ./local/virtualisation.nix
             ./local/apps.nix
             ./local/dev.nix
+            ./local/ai.nix
             ./local/backup.nix
             ./local/electronics.nix
             ./local/secureboot.nix

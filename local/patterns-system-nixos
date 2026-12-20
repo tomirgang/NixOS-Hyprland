@@ -28,6 +28,7 @@ R /home/tom
 - /var/lib/docker
 - /var/lib/flatpak
 - /var/lib/systemd/coredump
+- /var/lib/private/ollama
 
 # Build-Ausgaben, wo auch immer
 - **/sstate-cache
