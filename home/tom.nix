@@ -104,8 +104,6 @@ in {
     vulnix
     frameUpdate
     updateAll
-    zettlr
-    marktext
     bat
     just
     planify
