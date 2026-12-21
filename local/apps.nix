@@ -109,6 +109,10 @@ in {
   # as D-Bus service, the panel comes from the wrapped GNOME Settings above
   services.gnome.gnome-online-accounts.enable = true;
 
+  # Remote support (unfree). The module installs the package and starts
+  # teamviewerd, which the GUI client needs to connect.
+  services.teamviewer.enable = true;
+
   # Printing (Brother laser) and scanning
   services.printing = {
     enable = true;
