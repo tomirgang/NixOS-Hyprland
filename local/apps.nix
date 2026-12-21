@@ -42,6 +42,7 @@ in {
     pandoc
     markdownlint-cli
     obsidian
+    markflowy # own package, pkgs/markflowy.nix
     # logseq: nixpkgs 0.10.15 needs electron-39 (end of life, marked insecure);
     # Flatpak fallback com.logseq.Logseq (NixOS.md 2.14)
 

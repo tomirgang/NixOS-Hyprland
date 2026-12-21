@@ -97,6 +97,7 @@
     localOverlay = final: prev: {
       lean-ctx = final.callPackage ./pkgs/lean-ctx.nix {};
       vibe = final.callPackage ./pkgs/vibe.nix {};
+      markflowy = final.callPackage ./pkgs/markflowy.nix {};
     };
 
     pkgs = import nixpkgs {
@@ -183,7 +184,7 @@
   in {
     packages.${system} = {
       hyprmod = hyprmodPkg;
-      inherit (pkgs) lean-ctx;
+      inherit (pkgs) lean-ctx markflowy;
     };
 
     nixosConfigurations = {
