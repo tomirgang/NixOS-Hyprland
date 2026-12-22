@@ -19,8 +19,6 @@
     # Pulled by ollama-model-loader.service after the start, about 50 GB in
     # total. Excluded from the backup (local/patterns-system-nixos).
     loadModels = [
-      "qwen3:30b-a3b" # main model, MoE, about 19 GB RAM
-      "gpt-oss:20b" # main model, MoE, about 13 GB RAM
       "qwen3:8b" # allrounder
       "qwen3:4b" # fast model
       "gemma3:4b" # fast model, image input
