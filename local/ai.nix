@@ -10,7 +10,7 @@
     # OLLAMA_VULKAN = "1" in environmentVariables depending on the version:
     # package = pkgs.ollama-vulkan;
     # The default context of Ollama is too small for the system prompt and
-    # tool definitions of an agent like Goose; truncated prompts break tool
+    # tool definitions of an agent; truncated prompts break tool
     # calls. 16k keeps qwen3:30b-a3b (KV cache about 1.6 GB) within free RAM.
     environmentVariables.OLLAMA_CONTEXT_LENGTH = "16384";
     # Only one model resident at a time; on CPU the default is 3, and two
@@ -66,15 +66,7 @@
     '')
   ];
 
-  # Goose: agent harness (CLI) on top of Ollama. Configured by environment
-  # variables instead of a linked ~/.config/goose/config.yaml, because goose
-  # writes that file itself (goose configure, extensions). Variables override
-  # the file, so a different model is chosen per session:
-  #   GOOSE_MODEL=qwen3:30b-a3b goose session
-  # gpt-oss:20b as default: reliable tool calls and enough free RAM headroom.
-  # gemma3 and qwen2.5-coder have no tool support in Ollama, unusable here.
   environment.systemPackages = [
-    pkgs.goose-cli
     # Vibe: offline transcription with speaker diarization (pkgs/vibe.nix).
     # Independent of Ollama, runs whisper.cpp itself (CPU or Vulkan).
     (pkgs.vibe.overrideAttrs (old: {
@@ -88,8 +80,6 @@
     }))
   ];
   environment.sessionVariables = {
-    GOOSE_PROVIDER = "ollama";
-    GOOSE_MODEL = "gpt-oss:20b";
     OLLAMA_HOST = "http://127.0.0.1:11434";
   };
 }
