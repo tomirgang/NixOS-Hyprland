@@ -23,6 +23,7 @@
       "qwen3:4b" # fast model
       "gemma3:4b" # fast model, image input
       "qwen2.5-coder:7b" # code completion, FIM
+      "qwen3-vl:8b" # handwriting OCR from photos, alias oocr (home/ai.nix)
     ];
   };
 

@@ -11,6 +11,11 @@
 }: let
   ollamaUrl = "http://127.0.0.1:11434";
   completionModel = "qwen2.5-coder:7b";
+  # Handwriting recognition (German, English) from photos, model pulled in
+  # local/ai.nix. Usage: oocr ./foto.jpg. The image path is appended to the
+  # prompt; ollama run only detects it as an image with a leading ./ or /.
+  ocrModel = "qwen3-vl:8b";
+  ocrPrompt = "Transkribiere den handschriftlichen Text in diesem Bild wortgetreu. Sprache: Deutsch oder Englisch. Behalte Zeilenumbrüche bei. Markiere unleserliche Stellen als [unleserlich]. Gib nur den Text aus, keine Erklärungen.";
 
   # Seed for Vibe's app_config.json (package in local/ai.nix). Vibe writes
   # this file itself (settings dialog, api.baseUrl while its API server runs,
@@ -99,6 +104,8 @@ in {
         "$vibeAutostart"
     fi
   '';
+
+  programs.bash.shellAliases.oocr = "ollama run ${ocrModel} ${lib.escapeShellArg ocrPrompt}";
 
   # Zed: the package comes from local/apps.nix. Mutable settings: these keys
   # are merged into settings.json on every activation, everything else stays
