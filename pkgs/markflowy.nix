@@ -25,11 +25,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "markflowy";
-  version = "1.5.1";
+  version = "1.5.2";
 
   src = fetchurl {
     url = "https://github.com/drl990114/MarkFlowy/releases/download/v${finalAttrs.version}/MarkFlowy_v${finalAttrs.version}_amd64.deb";
-    hash = "sha256-1dmERvP8TMSxGUK33bVUzqONZbRMIH8jAefMiwFDwv0=";
+    hash = "sha256-apiVDWoTBwfpknOMkfloYXsCkIQWpguF7BB+0pyKkd4=";
   };
 
   nativeBuildInputs = [dpkg autoPatchelfHook wrapGAppsHook3];
