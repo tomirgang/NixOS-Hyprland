@@ -23,7 +23,7 @@
   ];
 
   # Environment variables as a fallback for apps not honoring gsettings
-  # Avoid hard overrides so tools like nwg-look can preview/apply themes dynamically.
+  # No GTK_THEME or QT_STYLE_OVERRIDE, so apps follow gsettings.
   environment.variables = {
     GTK2_RC_FILES = "${pkgs.gnome-themes-extra}/share/themes/Adwaita-dark/gtk-2.0/gtkrc"; # GTK2 fallback only
     QT_QPA_PLATFORMTHEME = "gtk3"; # Qt apps follow GTK portal/theme

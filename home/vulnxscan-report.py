@@ -92,7 +92,7 @@ SCHEMA = {
     "required": ["assessments"],
 }
 SYSTEM = """You pre-assess vulnerability scanner findings for a single-user NixOS \
-laptop (desktop, Hyprland). For each finding decide:
+laptop (desktop, GNOME and river/kwm). For each finding decide:
 - not_affected: clear evidence only, e.g. the CVE belongs to a different project \
 with the same name, the version is outside the affected range stated in the \
 description, or the affected component is a server/feature that is evidently \

@@ -74,7 +74,7 @@ in {
   # Debian (yubikey-setup-plan.md 3.5): root-owned under /etc/u2f with the
   # fixed origin pam://yk-linux, independent of the hostname.
   #   /etc/u2f/sudo   touch only        (sudo, polkit)
-  #   /etc/u2f/login  PIN + touch (-N)  (login, hyprlock; gdm-password and
+  #   /etc/u2f/login  PIN + touch (-N)  (login, hyprlock in kwm; gdm-password and
   #                                      greetd include login)
   # The files are not managed by Nix; restore them from the Debian archive or
   # create them with pamu2fcfg, then chown root:root and chmod 644.
@@ -134,7 +134,7 @@ in {
   };
 
   # Login: GDM lists every session of services.displayManager.sessionPackages
-  # (GNOME, Hyprland, river/kwm) and remembers the last choice per user. The
+  # (GNOME, river/kwm) and remembers the last choice per user. The
   # YubiKey works there through gdm-password, which NixOS builds as a substack
   # of login (u2fLogin above): PIN prompt and touch cue appear in the greeter,
   # and the same applies to the GNOME unlock.
@@ -148,7 +148,7 @@ in {
       command = lib.concatStringsSep " " [
         "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session"
         "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
-        "--cmd 'uwsm start -- hyprland-uwsm.desktop'"
+        "--cmd 'uwsm start -e -D kwm:wlroots -- kwm.desktop'"
       ];
       user = "greeter";
     };

@@ -11,7 +11,7 @@
       enable = false;
       extraArgs = "--keep-since 7d --keep 5";
     };
-    flake = "/home/$USER/NixOS-Hyprland";
+    flake = "/home/tom/git/nixos-config";
   };
 
   environment.systemPackages = with pkgs; [

@@ -90,22 +90,6 @@
         "type": "github"
       }
     },
-    "flake-compat_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767039857,
-        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -183,22 +167,6 @@
         "owner": "nix-community",
         "ref": "master",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "hyprmod-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797343222,
-        "narHash": "sha256-KupNPPOPYCIFVCq8CYBse1TnvZrxQlcyCTsNncgDtwQ=",
-        "owner": "BlueManCZ",
-        "repo": "hyprmod",
-        "rev": "2440af3dd465c6328a287cd0f56a055f566f355d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "BlueManCZ",
-        "repo": "hyprmod",
         "type": "github"
       }
     },
@@ -341,12 +309,10 @@
         "esp-dev": "esp-dev",
         "ghee": "ghee",
         "home-manager": "home-manager",
-        "hyprmod-src": "hyprmod-src",
         "lanzaboote": "lanzaboote",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
-        "nixvim": "nixvim",
-        "waybar": "waybar"
+        "nixvim": "nixvim"
       }
     },
     "rust-overlay": {
@@ -399,27 +365,6 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "waybar": {
-      "inputs": {
-        "flake-compat": "flake-compat_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797006865,
-        "narHash": "sha256-nLSYwV0n3lexgcA67nP1pPP0WDMaiV6vWQ9g7fgUrOM=",
-        "owner": "alexays",
-        "repo": "waybar",
-        "rev": "5be86bc23f09cb9ae8d73cff5c56aa50c669e1cc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "alexays",
-        "repo": "waybar",
         "type": "github"
       }
     }

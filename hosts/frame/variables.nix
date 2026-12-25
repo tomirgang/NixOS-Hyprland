@@ -3,8 +3,8 @@
   gitUsername = "Tom Irgang";
   gitEmail = "thomas@irgang.eu";
 
-  # EurKEY (xkb "eu") system-wide: console, initrd (LUKS prompt), tuigreet.
-  # Hyprland itself uses kb_layout = "eu,us,de" from the KooL UserConfigs.
+  # EurKEY (xkb "eu") system-wide: console, initrd (LUKS prompt), GDM.
+  # GNOME (home/gnome.nix) and kwim (home/kwm/kwim.zon) set their own lists.
   keyboardLayout = "eu";
 
   browser = "google-chrome-stable";

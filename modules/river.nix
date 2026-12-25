@@ -2,15 +2,15 @@
 # level. nixpkgs' programs.river module now means river-classic, so river,
 # kwm and kwim (pkgs/kwm.nix, pkgs/kwim.nix) are installed directly.
 #
-# The session runs under UWSM like Hyprland: graphical-session.target, XDG
-# autostart and the user units (swaync, Nextcloud) start the same way. uwsm
-# takes Exec (river -c kwm) from the desktop entry kwm installs; -e -D sets
-# XDG_CURRENT_DESKTOP to kwm:wlroots only, as the Hyprland entry does, so a
-# value left over from a GNOME login does not leak in. kwm runs
-# `uwsm finalize` at startup (home/kwm/config.zon).
+# The session runs under UWSM: graphical-session.target, XDG autostart and
+# the user units (swaync, Nextcloud) start through it. uwsm takes Exec
+# (river -c kwm) from the desktop entry kwm installs; -e -D sets
+# XDG_CURRENT_DESKTOP to kwm:wlroots only, so a value left over from a GNOME
+# login does not leak in. kwm runs `uwsm finalize` at startup
+# (home/kwm/config.zon).
 #
-# User configuration (kwm, kwim, way-displays, swayidle, waybar) lives in
-# home/river.nix. Plan for removing Hyprland: docs/HYPRLAND-REMOVAL.md.
+# User configuration (kwm, kwim, way-displays, swayidle, waybar, rofi,
+# swaync, hyprlock) lives in home/river.nix.
 {
   config,
   pkgs,
@@ -37,20 +37,21 @@ in {
     kwim
   ];
 
-  # Explicit, so the session keeps working once programs.hyprland (withUWSM)
-  # is gone.
   programs.uwsm.enable = true;
+  # river starts Xwayland on demand for X11 clients
+  programs.xwayland.enable = true;
 
   services.displayManager.sessionPackages = [kwmUwsmSession];
 
-  # Polkit agent for kwm (replaces hyprpolkitagent there). The module starts
-  # polkit-soteria with graphical-session.target; GNOME and Hyprland have their
-  # own agent.
+  # Polkit agent for kwm. The module starts polkit-soteria with
+  # graphical-session.target; GNOME has its own agent in gnome-shell.
   security.soteria.enable = true;
   systemd.user.services.polkit-soteria.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=kwm:wlroots";
-  # Same re-registration after a polkitd restart as for hyprpolkitagent
-  # (modules/hyprland.nix); try-restart is a no-op when the agent is not
-  # running. Whether soteria loses its registration as well is not verified.
+  # Polkit agents register with polkitd once at startup; a polkitd restart
+  # (nixos-rebuild switch) drops the registration. Restart the agent of the
+  # user session once polkitd is ready again; try-restart is a no-op when the
+  # agent is not running, "+" runs it as root, "-" ignores failures (no user
+  # manager at boot). Whether soteria loses its registration is not verified.
   systemd.services.polkit.serviceConfig.ExecStartPost = [
     "+-${config.systemd.package}/bin/systemctl --user --machine=${username}@.host try-restart polkit-soteria.service"
   ];

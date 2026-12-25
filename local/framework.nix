@@ -40,7 +40,8 @@
 
   # Suspend to RAM (S3, "deep") on lid close, on battery and on the charger.
   # Docked (external monitor connected) the lid is ignored, the session stays
-  # on the dock monitors. hypridle locks before sleep (before_sleep_cmd).
+  # on the dock monitors. The session locks before sleep (GNOME itself, kwm
+  # through swayidle before-sleep).
   # No hibernation: there is no disk swap, only zram.
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";

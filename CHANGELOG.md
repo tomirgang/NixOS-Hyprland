@@ -2,6 +2,30 @@
 
 A technical record of notable changes. Dates are in UTC.
 
+## Dec 2026
+
+- Removed:
+    - Hyprland session and tools: `modules/hyprland.nix`, `modules/home/hyprland.nix`
+      (hypridle, hyprshot, hyprcursor, nwg-displays, nwg-dock-hyprland, grimblast,
+      swappy, wlogout, awww, wallust, kvantum, qt6ct), hyprmod and its Python bindings
+    - `modules/quickshell.nix` with `QT_WAYLAND_DISABLE_WINDOWDECORATION=1`, which
+      left Qt apps without title bars under GNOME, and `QML_IMPORT_PATH`
+    - Flake inputs `hyprmod-src` and `waybar`; waybar comes from nixpkgs
+    - KooL leftovers: installers, upstream hosts, unused upstream modules and Home
+      Manager modules, `assets/`, community documents, `JAKOS` variables
+    - Home: `~/Hyprland-Dots`, `~/.config/hypr` and other KooL configs, archived in
+      `~/Archiv/kool-desktop-2026-12-25.tar.gz`
+- Added:
+    - Adwaita window decorations for Qt apps under GNOME (`qadwaitadecorations-qt6`,
+      `QT_WAYLAND_DECORATION=adwaita`)
+    - kwm session tools in `home/river.nix`: rofi with rofi-calc and rofi-emoji,
+      cliphist menu, swaync config, self-contained hyprlock config, wallpaper link
+    - kitty through `programs.kitty` (Catppuccin Mocha)
+    - `mount-framedata` and `crow-translate-selection` from `home/scripts/`
+- Changed:
+    - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
+    - `docs/HYPRLAND-REMOVAL.md` records the replacements and the open session tests
+
 ## Nov 2026
 
 - Removed:

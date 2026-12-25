@@ -125,18 +125,10 @@ in {
   security.rtkit.enable = true;
   security.polkit.enable = true;
 
-  # KooL enables zsh globally; frame uses bash only (NixOS.md 2.1)
-  programs.zsh.enable = lib.mkForce false;
-
-  # KooL's nh module points to ~/NixOS-Hyprland
-  programs.nh.flake = lib.mkForce "/home/tom/git/nixos-config";
-
   nix = {
     settings = {
       experimental-features = ["nix-command" "flakes"];
       trusted-users = ["root" "@wheel"];
-      # substituters = ["https://hyprland.cachix.org"]; # with the Hyprland flake input
-      # trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
     };
     # Weekly GC of generations older than 30 days; programs.nh.clean stays
     # disabled (modules/nh.nix) so that only one cleanup timer exists.
@@ -149,13 +141,8 @@ in {
     optimise.automatic = true;
   };
 
-  # Electron apps on Wayland, Qt QML path for KooL (KooL default)
+  # Electron apps on Wayland
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  environment.sessionVariables.QML_IMPORT_PATH = builtins.concatStringsSep ":" [
-    "${pkgs.hyprland-qt-support}/lib/qt-6/qml"
-    "${pkgs.qt6.qtdeclarative}/lib/qt-6/qml"
-    "${pkgs.qt6.qt5compat}/lib/qt-6/qml"
-  ];
 
   # First NixOS release on this host. Do not change after installation.
   system.stateVersion = "25.11";

@@ -24,13 +24,12 @@
         // uwsm waits for WAYLAND_DISPLAY in the user manager, otherwise the
         // session unit times out (modules/river.nix)
         .{ "uwsm", "finalize" },
-        // monitors.lua and user_laptops.lua (~/.config/way-displays/cfg.yaml)
+        // monitor layout and lid handling (~/.config/way-displays/cfg.yaml)
         .{ "way-displays" },
-        // hypridle.conf: notice after 9 min, lock after 10 min, outputs off
-        // after 12 min, lock before sleep, outputs on after resume. The lock
-        // itself is hyprlock (PAM prompt for the YubiKey). swayidle honours the
-        // Wayland idle-inhibit protocol only, not D-Bus inhibitors
-        // (hypridle: ignore_dbus_inhibit = false).
+        // Notice after 9 min, lock after 10 min, outputs off after 12 min,
+        // lock before sleep, outputs on after resume. The lock itself is
+        // hyprlock (PAM prompt for the YubiKey, home/river.nix). swayidle
+        // honours the Wayland idle-inhibit protocol only, not D-Bus inhibitors.
         .{
             "swayidle", "-w",
             "timeout", "540", "notify-send ' You are idle!'",
@@ -42,11 +41,11 @@
             "after-resume", "wlopm --on '*'",
             "lock", "pidof hyprlock || hyprlock",
         },
-        // KooL wallpaper (WallpaperSelect.sh writes .wallpaper_current)
-        .{ "sh", "-c", "exec swaybg -m fill -i \"$HOME/.config/hypr/wallpaper_effects/.wallpaper_current\"" },
+        // wallpaper (link set in home/river.nix, also used by hyprlock)
+        .{ "sh", "-c", "exec swaybg -m fill -i \"$HOME/Pictures/wallpapers/current\"" },
         // tray (KeePassXC, Nextcloud, nm-applet, blueman) and status
         .{ "sh", "-c", "exec waybar -c \"$HOME/.config/kwm/waybar.jsonc\" -s \"$HOME/.config/kwm/waybar.css\"" },
-        // clipboard history for ClipManager.sh (Super+Alt+V)
+        // clipboard history for the rofi menu on Super+Alt+V
         .{ "wl-paste", "--type", "text", "--watch", "cliphist", "store" },
         .{ "wl-paste", "--type", "image", "--watch", "cliphist", "store" },
     },
@@ -98,8 +97,8 @@
             .{ .keysym = "q", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .quit = .{ .exit_session = true, .hook = null } } } } },
             // Hyprland: CTRL ALT Delete (Logout.sh)
             .{ .keysym = "Delete", .modifiers = .{ .ctrl = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .quit = .{ .exit_session = true, .hook = null } } } } },
-            // Hyprland: CTRL ALT L (LockScreen.sh); hyprlock uses the PAM service
-            // with YubiKey (local/security.nix)
+            // CTRL ALT L: lock; hyprlock uses the PAM service with YubiKey
+            // (local/security.nix)
             .{ .keysym = "l", .modifiers = .{ .ctrl = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pidof hyprlock || hyprlock" } } } } },
             .{ .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "passthrough" } } } } },
             .{ .mode = "passthrough", .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "default" } } } } },
@@ -124,17 +123,19 @@
             .{ .keysym = "Return", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "kitty" } } } } } },
             .{ .keysym = "Return", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "kitty" } } } } } },
             // SUPER D: app launcher (kwm default deck layout moved to SUPER ALT D)
-            .{ .keysym = "d", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show drun -modi drun,filebrowser,run,window -config \"$HOME/.config/hypr/rofi/config.rasi\"" } } } } },
+            .{ .keysym = "d", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show drun" } } } } },
             // SUPER E: file manager
             .{ .keysym = "e", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "thunar" } } } } } },
             // SUPER B: default browser (kwm default toggle_bar moved to SUPER CTRL ALT B)
             .{ .keysym = "b", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "xdg-open", "https://" } } } } } },
             // SUPER Y: translate selection
-            .{ .keysym = "y", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "\"$HOME/.config/hypr/UserScripts/CrowTranslate.py\"" } } } } },
-            // SUPER ALT V / E / C: clipboard, emoji, calculator (KooL scripts, no hyprctl)
-            .{ .keysym = "v", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "\"$HOME/.config/hypr/scripts/ClipManager.sh\"" } } } } },
-            .{ .keysym = "e", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "\"$HOME/.config/hypr/scripts/RofiEmoji.sh\"" } } } } },
-            .{ .keysym = "c", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "\"$HOME/.config/hypr/UserScripts/RofiCalc.sh\"" } } } } },
+            .{ .keysym = "y", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "crow-translate-selection" } } } } } },
+            // SUPER ALT V / E / C: clipboard history (cliphist), emoji and
+            // calculator (rofi plugins, home/river.nix). Emoji and result go to
+            // the clipboard.
+            .{ .keysym = "v", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || cliphist list | rofi -dmenu -i -p clipboard -display-columns 2 | cliphist decode | wl-copy" } } } } },
+            .{ .keysym = "e", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show emoji -emoji-mode copy" } } } } },
+            .{ .keysym = "c", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show calc -no-show-match -no-sort -calc-command \"echo -n '{result}' | wl-copy\"" } } } } },
             // SUPER SHIFT N: notification panel
             .{ .keysym = "n", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "swaync-client", "-t", "-sw" } } } } } },
             // SUPER Print / SUPER F6: screenshot of everything, SUPER SHIFT Print: area.

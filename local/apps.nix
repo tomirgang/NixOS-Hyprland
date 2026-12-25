@@ -8,10 +8,10 @@
   # gnome-calendar opens "Open in Settings" and the online account link via
   # the D-Bus name org.gnome.Settings (action launch-panel). GNOME Settings
   # hides panels whose desktop file says OnlyShowIn=GNOME, which applies to
-  # online-accounts under Hyprland. The wrapper sets XDG_CURRENT_DESKTOP for
-  # this process only, the D-Bus service file is rewritten to the wrapper.
+  # online-accounts under kwm. The wrapper sets XDG_CURRENT_DESKTOP for this
+  # process only, the D-Bus service file is rewritten to the wrapper.
   gnome-settings = pkgs.symlinkJoin {
-    name = "gnome-control-center-hyprland";
+    name = "gnome-control-center-any-desktop";
     paths = [pkgs.gnome-control-center];
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
@@ -78,7 +78,7 @@ in {
     simple-scan
     gnome-settings # see let block, needed by gnome-calendar
 
-    # Terminals and editors (kitty, ghostty, wezterm come from KooL)
+    # Terminals and editors (kitty, ghostty, wezterm: modules/packages.nix)
     gtkterm
     vim
     nano
@@ -161,16 +161,4 @@ in {
   };
   environment.sessionVariables.EDITOR = "vim";
   environment.sessionVariables.VISUAL = "code --wait";
-
-  # The hypridle unit has a minimal PATH that hyprlock inherits when hypridle
-  # starts it. KooL's scripts need bash and notify-send from the system profile
-  # (Battery.sh in hyprlock, WallpaperDaemon.sh and notifications in hypridle)
-  # and wallust and awww from the user profile (WallustSwww.sh after resume).
-  systemd.user.services.hypridle.path = [
-    "/run/current-system/sw"
-    "/etc/profiles/per-user/tom"
-  ];
-  # hyprlock runs in the cgroup of hypridle. With the default control-group
-  # mode a stop or restart of hypridle kills it and leaves the session locked.
-  systemd.user.services.hypridle.serviceConfig.KillMode = "process";
 }

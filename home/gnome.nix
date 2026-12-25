@@ -1,13 +1,10 @@
-# GNOME user settings, taken over from the Hyprland configuration in
-# ~/.config/hypr (user_settings.lua, system_keybinds.lua, hypridle.conf,
-# user_startup.lua via home/autostart.nix). Theme, icons and cursor come from modules/theme.nix
-# and home/tom.nix and apply to GNOME unchanged.
+# GNOME user settings: keyboard, touchpad, keybindings and idle, taken over
+# from the former Hyprland configuration; autostart in home/autostart.nix.
+# Theme, icons and cursor come from modules/theme.nix and home/tom.nix.
 #
-# Not taken over:
-#   - monitors.lua: GNOME keeps its layout in ~/.config/monitors.xml, written
-#     by Settings > Displays; a Nix-managed copy would be read-only.
-#   - KooL rofi/waybar/wallust scripts and Hyprland layouts, groups and
-#     special workspace: no GNOME counterpart.
+# Not managed here:
+#   - monitor layout: GNOME keeps it in ~/.config/monitors.xml, written by
+#     Settings > Displays; a Nix-managed copy would be read-only.
 #   - clipboard history (cliphist): needs wlr-data-control, mutter lacks it.
 {
   config,
@@ -17,11 +14,11 @@
 }: let
   inherit (lib.hm.gvariant) mkTuple mkUint32;
 
-  # Custom launchers (Hyprland exec binds), name -> [binding command]
+  # Custom launchers, name -> [binding command]
   custom = {
     terminal = ["<Super>Return" "kitty"];
     files = ["<Super>e" "thunar"];
-    translate = ["<Super>y" "${config.home.homeDirectory}/.config/hypr/UserScripts/CrowTranslate.py"];
+    translate = ["<Super>y" "${config.home.profileDirectory}/bin/crow-translate-selection"];
   };
   customPath = name: "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/${name}/";
 in {

@@ -1,14 +1,15 @@
 # ==================================================
-#  KoolDots (2026)
+#  Derived from KoolDots NixOS-Hyprland (2026)
 #  Project URL: https://github.com/LinuxBeginnings
 #  License: GNU GPLv3
 #  SPDX-License-Identifier: GPL-3.0-or-later
 # ==================================================
-#  Fork for the host "frame" (Framework Laptop 13, 13th Gen Intel).
-#  Upstream modules live in modules/, own modules in local/, own packages in
-#  pkgs/, development shells in devshells/. See NixOS.md in Nextcloud.
+#  NixOS for the host "frame" (Framework Laptop 13, 13th Gen Intel) with the
+#  sessions GNOME and river/kwm. Shared modules live in modules/, own modules
+#  in local/, own packages in pkgs/, development shells in devshells/. See
+#  NixOS.md in Nextcloud.
 {
-  description = "KoolDots -- NixOS-Hyprland (host frame)";
+  description = "NixOS host frame (GNOME, river/kwm)";
 
   inputs = {
     #  Release switch (target NixOS 26.11, frame-update reports when the
@@ -18,7 +19,7 @@
     #    nixvim        main           -> nixos-YY.MM
     #    catppuccin    default branch -> tag vYY.MM
     #    lanzaboote    default branch -> newest release tag (Secure Boot tooling)
-    #  waybar, ghee, butterpal follow nixpkgs from their default branch and may
+    #  ghee, butterpal follow nixpkgs from their default branch and may
     #  need a newer toolchain than the stable release. stateVersion stays.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/master";
@@ -28,20 +29,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #  To build from source, not recommended
-    # hyprland = {
-    #   url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    waybar = {
-      url = "github:alexays/waybar";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    #  frame: ags v1 removed. It pinned its own nixpkgs (2024-09) and pulled
-    #  outdated glibc/openssl/curl into the system; v1 does not run on current
-    #  glib (GIRepository-2.0 gone). The overview runs on Quickshell.
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,16 +44,6 @@
     butterpal = {
       url = "git+https://justaguy.dev/drew/butterpal";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    #  quickshell = {
-    #    url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-    #    inputs.nixpkgs.follows = "nixpkgs";
-    #  };
-
-    hyprmod-src = {
-      url = "github:BlueManCZ/hyprmod";
-      flake = false;
     };
 
     #  frame: hardware profile (only for the real host, not for frame-vm)
@@ -85,7 +62,6 @@
   outputs = inputs @ {
     self,
     nixpkgs,
-    hyprmod-src,
     ...
   }: let
     system = "x86_64-linux";
@@ -110,11 +86,6 @@
       };
       overlays = [localOverlay];
     };
-    hyprlandBindings = pkgs.callPackage ./pkgs/hyprland-python-bindings.nix {};
-    hyprmodPkg = pkgs.callPackage ./pkgs/hyprmod.nix {
-      hyprmodSrc = hyprmod-src;
-      inherit hyprlandBindings;
-    };
 
     # extraModules: what differs between the real host and the test VM
     mkHost = extraModules:
@@ -124,24 +95,20 @@
           inherit inputs;
           inherit username;
           inherit host;
-          customPkgs = {inherit hyprmodPkg;};
         };
         modules =
           [
             ./hosts/${host}/config.nix
             {nixpkgs.overlays = [localOverlay];}
             ./modules/overlays.nix # nixpkgs overlays (CMake policy fixes)
-            ./modules/quickshell.nix # quickshell module
-            ./modules/hyprland.nix # Hyprland session (enable, polkit agent, session pkgs)
-            ./modules/gnome.nix # GNOME session (successor of Hyprland, step 1)
-            ./modules/river.nix # river + kwm session (successor of Hyprland, step 1)
+            ./modules/gnome.nix # GNOME session
+            ./modules/river.nix # river + kwm session
             ./modules/packages.nix # Software packages
             # Allow broken packages (temporary fix for broken CUDA in nixos-unstable)
             {nixpkgs.config.allowBroken = true;}
             ./modules/fonts.nix # Fonts packages
             ./modules/portals.nix # portal
             ./modules/theme.nix # Set dark theme
-            # ./modules/ly.nix # frame: greetd instead of ly (local/security.nix)
             ./modules/nh.nix # nix helper
             inputs.catppuccin.nixosModules.catppuccin
 
@@ -188,7 +155,6 @@
       };
   in {
     packages.${system} = {
-      hyprmod = hyprmodPkg;
       inherit (pkgs) lean-ctx markflowy kwim kwm;
     };
 

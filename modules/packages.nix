@@ -4,18 +4,16 @@
 #  License: GNU GPLv3
 #  SPDX-License-Identifier: GPL-3.0-or-later
 # ==================================================
-#  Hyprland-specific packages and the session itself now live in
-#  modules/hyprland.nix and modules/home/hyprland.nix.
+#  System-wide packages. Session tools: modules/gnome.nix, modules/river.nix
+#  and home/river.nix.
 {
   pkgs,
-  inputs,
   host,
   ...
 }: {
   services.power-profiles-daemon.enable = true;
 
   programs = {
-    zsh.enable = true;
     firefox.enable = false;
     dconf.enable = true;
     seahorse.enable = true;
@@ -45,15 +43,12 @@
 
   # Foreign dynamically linked binaries. NixOS ships stub-ld at
   # /lib64/ld-linux-x86-64.so.2, which refuses to start them, so anything that
-  # fetches a prebuilt executable at runtime fails. freebuff-cli (see
-  # modules/home/cli/freebuff-cli.nix) is the case here: its npm launcher
-  # unpacks a platform binary into ~/.config/manicode on first run. nix-ld
-  # installs a real loader at that path and points it at the libraries below.
+  # fetches a prebuilt executable at runtime fails (npm launchers that unpack
+  # a platform binary on first run, for example). nix-ld installs a real
+  # loader at that path and points it at the libraries below.
   #
-  # The binary itself only needs glibc, which the loader brings with it, and
-  # the module already defaults to zlib, zstd, stdenv.cc.cc, curl, openssl,
-  # util-linux, xz and systemd. These are the extras its bundled
-  # libopentui*.so opens lazily. listOf options merge, so they add to that
+  # The module already defaults to zlib, zstd, stdenv.cc.cc, curl, openssl,
+  # util-linux, xz and systemd. listOf options merge, so these add to that
   # default set instead of replacing it.
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -72,18 +67,15 @@
     onefetch
     atop
     util-linux
-    #go # needed for waybar-weather compile
 
-    # Update flkake script
+    # Update inputs and switch (flake path from programs.nh.flake)
     (pkgs.writeShellScriptBin "update" ''
-      cd ~/NixOS-Hyprland
-      nh os switch -u -H ${host} .
+      nh os switch -u -H ${host}
     '')
 
-    # Rebuild flkake script
+    # Switch to the current state of the flake
     (pkgs.writeShellScriptBin "rebuild" ''
-      cd ~/NixOS-Hyprland
-      nh os switch -H ${host} .
+      nh os switch -H ${host}
     '')
 
     # clean up old generations
@@ -142,7 +134,7 @@
     libnotify
     (mpv.override {scripts = [mpvScripts.mpris];}) # with tray
     nvtop
-    openssl # required by Rainbow borders
+    openssl
     pciutils
     networkmanagerapplet
     pavucontrol
@@ -154,8 +146,6 @@
     yad
     yazi
     yt-dlp
-
-    # frame: ags v1 removed (flake.nix); the KooL overview uses Quickshell
 
     # Utils
     ctop # container top
@@ -229,8 +219,4 @@
     kitty
     wezterm
   ];
-  environment.variables = {
-    JAKOS_NIXOS_VERSION = "0.4.3";
-    JAKOS = "true";
-  };
 }
