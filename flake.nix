@@ -98,6 +98,9 @@
       lean-ctx = final.callPackage ./pkgs/lean-ctx.nix {};
       vibe = final.callPackage ./pkgs/vibe.nix {};
       markflowy = final.callPackage ./pkgs/markflowy.nix {};
+      # river window manager and its input manager (modules/river.nix)
+      kwim = final.callPackage ./pkgs/kwim.nix {};
+      kwm = final.callPackage ./pkgs/kwm.nix {};
     };
 
     pkgs = import nixpkgs {
@@ -130,6 +133,8 @@
             ./modules/overlays.nix # nixpkgs overlays (CMake policy fixes)
             ./modules/quickshell.nix # quickshell module
             ./modules/hyprland.nix # Hyprland session (enable, polkit agent, session pkgs)
+            ./modules/gnome.nix # GNOME session (successor of Hyprland, step 1)
+            ./modules/river.nix # river + kwm session (successor of Hyprland, step 1)
             ./modules/packages.nix # Software packages
             # Allow broken packages (temporary fix for broken CUDA in nixos-unstable)
             {nixpkgs.config.allowBroken = true;}
@@ -184,7 +189,7 @@
   in {
     packages.${system} = {
       hyprmod = hyprmodPkg;
-      inherit (pkgs) lean-ctx markflowy;
+      inherit (pkgs) lean-ctx markflowy kwim kwm;
     };
 
     nixosConfigurations = {

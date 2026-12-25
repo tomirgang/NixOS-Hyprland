@@ -59,6 +59,13 @@
     after = ["dbus.service"];
   };
 
+  # GNOME and river/kwm share graphical-session.target with Hyprland but bring
+  # their own polkit agent (gnome-shell, soteria) and idle handling (GNOME,
+  # swayidle). uwsm sets XDG_CURRENT_DESKTOP=Hyprland exclusively (-e -D).
+  # Both units come from systemd.packages, so these become drop-ins.
+  systemd.user.services.hypridle.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+  systemd.user.services.hyprpolkitagent.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+
   # hyprpolkitagent registers with polkitd only once at startup. When polkitd
   # restarts (nixos-rebuild switch), the registration is lost and every polkit
   # authentication fails with "no agent is available". Restart the agent of

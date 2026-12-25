@@ -141,7 +141,7 @@
     libappindicator
     libnotify
     (mpv.override {scripts = [mpvScripts.mpris];}) # with tray
-    nvtopPackages.full
+    nvtop
     openssl # required by Rainbow borders
     pciutils
     networkmanagerapplet

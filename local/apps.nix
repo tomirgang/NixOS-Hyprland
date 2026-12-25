@@ -87,7 +87,7 @@ in {
     claude-code
 
     # Monitoring
-    nvtopPackages.intel
+    nvtop
     smartmontools
     lm_sensors
 

@@ -1,4 +1,4 @@
-# YubiKey, PAM-U2F, GnuPG, greetd, firewall, SSH (NixOS.md 2.6, 2.7)
+# YubiKey, PAM-U2F, GnuPG, login manager (GDM), firewall, SSH (NixOS.md 2.6, 2.7)
 {
   config,
   pkgs,
@@ -6,14 +6,31 @@
   username,
   ...
 }: let
+  # Login manager: GDM (the GNOME lock screen authenticates through GDM, so
+  # it only works with GDM). false switches back to greetd/tuigreet.
+  useGdm = true;
+
   # pam_u2f does not wait for a device: without the YubiKey it fails at once
-  # and pam_unix asks for the password. At the greetd login after boot the
+  # and pam_unix asks for the password. At the first login after boot the
   # key gets 120 s to show up first, the same time as token-timeout for the
   # LUKS unlock (hosts/frame/luks.nix). Always exits 0, the rule is optional;
   # after the timeout pam_u2f finds no device and the password prompt follows.
   # pam_exec passes only the PAM environment, so PATH is set here.
+  #
+  # GDM runs gdm-password for the login and for every GNOME unlock as well.
+  # An unlock must not wait: when PAM_USER already has a graphical session
+  # (class user; the systemd user manager has its own session of class
+  # manager), the script returns at once and the password prompt follows
+  # pam_u2f directly, as before.
   yubikeyWait = pkgs.writeShellScript "yubikey-wait" ''
-    PATH=${lib.makeBinPath [pkgs.coreutils pkgs.gnugrep]}
+    PATH=${lib.makeBinPath [pkgs.coreutils pkgs.gnugrep config.systemd.package]}
+    if [ -n "''${PAM_USER:-}" ]; then
+      for s in $(loginctl show-user "$PAM_USER" -p Sessions --value 2>/dev/null); do
+        class=$(loginctl show-session "$s" -p Class --value 2>/dev/null)
+        state=$(loginctl show-session "$s" -p State --value 2>/dev/null)
+        [ "$class" = user ] && [ "$state" != closing ] && exit 0
+      done
+    fi
     present() {
       ${pkgs.libfido2-nopcsc}/bin/fido2-token -L 2>/dev/null | grep -q '^/dev/hidraw'
     }
@@ -57,7 +74,8 @@ in {
   # Debian (yubikey-setup-plan.md 3.5): root-owned under /etc/u2f with the
   # fixed origin pam://yk-linux, independent of the hostname.
   #   /etc/u2f/sudo   touch only        (sudo, polkit)
-  #   /etc/u2f/login  PIN + touch (-N)  (login, hyprlock; greetd includes login)
+  #   /etc/u2f/login  PIN + touch (-N)  (login, hyprlock; gdm-password and
+  #                                      greetd include login)
   # The files are not managed by Nix; restore them from the Debian archive or
   # create them with pamu2fcfg, then chown root:root and chmod 644.
   security.pam.u2f = {
@@ -73,6 +91,12 @@ in {
     };
   };
   security.pam.services = let
+    yubikeyWaitRule = service: {
+      order = config.security.pam.services.${service}.rules.auth.login.order - 50;
+      control = "optional";
+      modulePath = "${config.security.pam.package}/lib/security/pam_exec.so";
+      args = ["quiet" "stdout" "${yubikeyWait}"];
+    };
     # PIN + touch for interactive logins and the lock screen
     u2fLogin = {
       u2fAuth = true;
@@ -85,14 +109,11 @@ in {
   in {
     login = u2fLogin;
     hyprlock = u2fLogin;
-    # Only greetd waits; login itself (tty), hyprlock and sudo fall back to
-    # the password at once. Runs before the login substack with pam_u2f.
-    greetd.rules.auth.yubikey-wait = {
-      order = config.security.pam.services.greetd.rules.auth.login.order - 50;
-      control = "optional";
-      modulePath = "${config.security.pam.package}/lib/security/pam_exec.so";
-      args = ["quiet" "stdout" "${yubikeyWait}"];
-    };
+    # Only the graphical login waits; login itself (tty), hyprlock and sudo
+    # fall back to the password at once. Runs before the login substack with
+    # pam_u2f. GDM shows the script's output as a message in the greeter.
+    gdm-password.rules.auth.yubikey-wait = lib.mkIf useGdm (yubikeyWaitRule "gdm-password");
+    greetd.rules.auth.yubikey-wait = lib.mkIf (!useGdm) (yubikeyWaitRule "greetd");
     sudo.u2fAuth = true;
     polkit-1.u2fAuth = true;
     sshd = {
@@ -112,12 +133,23 @@ in {
     pinentryPackage = pkgs.pinentry-gnome3;
   };
 
-  # Login: greetd with tuigreet instead of GDM/ly. KooL starts Hyprland via
-  # UWSM (programs.hyprland.withUWSM in modules/hyprland.nix).
+  # Login: GDM lists every session of services.displayManager.sessionPackages
+  # (GNOME, Hyprland, river/kwm) and remembers the last choice per user. The
+  # YubiKey works there through gdm-password, which NixOS builds as a substack
+  # of login (u2fLogin above): PIN prompt and touch cue appear in the greeter,
+  # and the same applies to the GNOME unlock.
+  services.displayManager.gdm.enable = useGdm;
+
+  # Fallback (useGdm = false): greetd with tuigreet. F3 selects the session;
+  # the last choice is remembered, --cmd is the default before any choice.
   services.greetd = {
-    enable = true;
+    enable = !useGdm;
     settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd 'uwsm start -- hyprland-uwsm.desktop'";
+      command = lib.concatStringsSep " " [
+        "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session"
+        "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+        "--cmd 'uwsm start -- hyprland-uwsm.desktop'"
+      ];
       user = "greeter";
     };
   };

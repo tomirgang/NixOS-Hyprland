@@ -28,6 +28,9 @@
 in {
   imports = [
     ../modules/home/hyprland.nix
+    ./gnome.nix
+    ./river.nix
+    ./autostart.nix
     ./ai.nix
   ];
 

@@ -1,0 +1,40 @@
+// kwim configuration (~/.config/kwim/config.zon, linked by home/river.nix).
+// kwm starts kwim at session start; full scheme in kwim(5).
+//
+// Taken over from the input section of ~/.config/hypr/UserConfigs/user_settings.lua:
+//   kb_layout "eu,us,de", kb_model pc105, Alt+Shift switches the layout
+//   (KeyboardLayout.sh on ALT+Shift_L/R), repeat_rate 50, repeat_delay 300,
+//   numlock_by_default, touchpad: tap_to_click, natural_scroll,
+//   disable_while_typing, no clickfinger (button areas), no middle button
+//   emulation, no drag lock; sensitivity 0 (libinput default).
+.{
+    .input_device_rules = .{
+        .{ .repeat_info = .{ .rate = 50, .delay = 300 } },
+    },
+
+    .libinput_device_rules = .{
+        .{
+            .name = .{ .str = ".*[tT]ouchpad", .regex = true },
+            .tap = .enabled,
+            .drag = .enabled,
+            .drag_lock = .disabled,
+            .natural_scroll = .enabled,
+            .disable_while_typing = .enabled,
+            .click_method = .button_areas,
+            .middle_button_emulation = .disabled,
+        },
+    },
+
+    .xkb_keyboard_rules = .{
+        .{
+            .numlock = .enabled,
+            .keymap = .{
+                .options = .{
+                    .model = "pc105",
+                    .layout = "eu,us,de",
+                    .options = "grp:alt_shift_toggle",
+                },
+            },
+        },
+    },
+}

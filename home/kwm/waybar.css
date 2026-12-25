@@ -1,0 +1,41 @@
+/* Waybar style for the river/kwm session, colours as in kwm's bar
+   (home/kwm/config.zon). */
+* {
+  font-family: "FiraMono Nerd Font", monospace;
+  font-size: 12px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(30, 30, 46, 0.9);
+  color: #cdd6f4;
+}
+
+#idle_inhibitor,
+#power-profiles-daemon,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#tray {
+  padding: 0 8px;
+}
+
+#idle_inhibitor.activated,
+#temperature.critical,
+#battery.critical:not(.charging) {
+  color: #f38ba8;
+}
+
+#battery.warning:not(.charging) {
+  color: #fab387;
+}
+
+#clock {
+  color: #8db4ff;
+}

@@ -1,0 +1,56 @@
+// Waybar for the river/kwm session (started by kwm, home/kwm/config.zon).
+// Separate from the KooL bar in ~/.config/hypr/waybar, whose modules talk to
+// Hyprland. Tags, layout and window title are in kwm's own bar at the top;
+// this bar at the bottom carries status and the tray (StatusNotifierWatcher
+// for KeePassXC, Nextcloud, nm-applet, blueman).
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 26,
+  "modules-left": ["idle_inhibitor", "power-profiles-daemon"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "temperature", "backlight", "pulseaudio", "network", "bluetooth", "battery", "tray"],
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "󰅶", "deactivated": "󰾪" }
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": { "default": "", "performance": "", "balanced": "", "power-saver": "" }
+  },
+  "clock": {
+    "format": "{:%a %d.%m.  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "mode": "month", "weeks-pos": "left", "on-scroll": 1 }
+  },
+  "cpu": { "format": " {usage}%", "interval": 5 },
+  "memory": { "format": " {percentage}%", "interval": 10 },
+  "temperature": { "format": " {temperatureC}°C", "critical-threshold": 85 },
+  "backlight": { "format": "󰃠 {percent}%" },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": " {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-disconnected": "󰖪",
+    "tooltip-format": "{ifname} {ipaddr}/{cidr}",
+    "on-click": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections}",
+    "on-click": "blueman-manager"
+  },
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+  "tray": { "spacing": 8 }
+}
