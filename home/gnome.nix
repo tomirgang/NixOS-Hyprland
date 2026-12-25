@@ -44,6 +44,10 @@ in {
         sources = [(mkTuple ["xkb" "eu"]) (mkTuple ["xkb" "us"]) (mkTuple ["xkb" "de"])];
         xkb-options = ["grp:alt_shift_toggle"];
         per-window = false;
+        # EurKEY ("eu") is listed only in xkeyboard-config's evdev.extras.xml.
+        # gnome-desktop reads the extras only with show-all-sources; without
+        # it gnome-shell treats "eu" as unknown and silently drops the source.
+        show-all-sources = true;
       };
       "org/gnome/desktop/peripherals/keyboard" = {
         repeat = true;

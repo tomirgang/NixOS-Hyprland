@@ -25,6 +25,10 @@ A technical record of notable changes. Dates are in UTC.
 - Changed:
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
     - `docs/HYPRLAND-REMOVAL.md` records the replacements and the open session tests
+- Fixed:
+    - EurKEY missing under GNOME: `eu` is listed only in xkeyboard-config's
+      `evdev.extras.xml`, so gnome-shell dropped the source; `home/gnome.nix` sets
+      `show-all-sources = true`
 
 ## Nov 2026
 
