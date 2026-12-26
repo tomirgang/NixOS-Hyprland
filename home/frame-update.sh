@@ -1,11 +1,14 @@
 # frame-update: update routine of host frame (alias nix_update).
 #   1. flake inputs update (nixpkgs with security fixes, Home Manager, ...)
-#   2. build and switch with nh (shows the package diff, asks before switch)
-#   3. commit flake.lock (signed) and push to origin
-#   4. hint when a new NixOS release is branched (release_hint)
-#   5. vulnxscan of the running system, results in ~/.local/state/frame-update
-# On a failed build or a declined switch flake.lock is reset.
-# Options: --no-push, --no-scan, --claude (pre-assessment of new findings)
+#   2. own packages in pkgs/ with nix-update (version, source and dependency
+#      hashes from upstream)
+#   3. build and switch with nh (shows the package diff, asks before switch)
+#   4. commit flake.lock and pkgs/ (signed) and push to origin
+#   5. hint when a new NixOS release is branched (release_hint)
+#   6. vulnxscan of the running system, results in ~/.local/state/frame-update
+# On a failed build or a declined switch flake.lock and pkgs/ are reset.
+# Options: --no-push, --no-scan, --no-pkgs (skip step 2), --claude
+# (pre-assessment of new findings)
 set -euo pipefail
 
 repo="${NH_FLAKE:-$HOME/git/nixos-config}"
@@ -13,15 +16,46 @@ state="${XDG_STATE_HOME:-$HOME/.local/state}/frame-update"
 whitelist="$repo/home/vulnxscan-whitelist.csv"
 push=1
 scan=1
+pkgs=1
 claude=0
 for arg in "$@"; do
   case "$arg" in
     --no-push) push=0 ;;
     --no-scan) scan=0 ;;
+    --no-pkgs) pkgs=0 ;;
     --claude) claude=1 ;;
-    *) echo "usage: nix_update [--no-push] [--no-scan] [--claude]" >&2; exit 2 ;;
+    *) echo "usage: nix_update [--no-push] [--no-scan] [--no-pkgs] [--claude]" >&2; exit 2 ;;
   esac
 done
+
+# Own packages (packages.<system> in flake.nix, file pkgs/<name>.nix): name
+# and nix-update version mode. Releases follow the newest stable tag; kwim and kwm
+# have no usable releases and track their default branch (x.y.z-unstable-DATE).
+# nix-update also rewrites cargoHash (lean-ctx) and zigDeps (kwim, kwm).
+local_pkgs=(
+  "lean-ctx stable"
+  "markflowy stable"
+  "vibe stable"
+  "kwim branch"
+  "kwm branch"
+)
+
+# A package that fails to update is reset and reported; the others go on, so
+# one broken upstream release does not block the system update.
+update_local_pkgs() {
+  local entry name mode failed=()
+  for entry in "${local_pkgs[@]}"; do
+    read -r name mode <<< "$entry"
+    echo "--> $name ($mode)"
+    if ! nix-update --flake --version="$mode" "$name"; then
+      git checkout -- "pkgs/$name.nix"
+      failed+=("$name")
+    fi
+  done
+  if [ "${#failed[@]}" -gt 0 ]; then
+    echo "==> nix-update failed for: ${failed[*]} (left unchanged)" >&2
+  fi
+}
 
 # vulnxscan (sbomnix) runs vulnix, grype and OSV on the runtime closure and
 # applies the whitelist from the repo (no rebuild needed for new entries).
@@ -82,18 +116,25 @@ fi
 echo "==> nix flake update"
 nix flake update
 
-if git diff --quiet flake.lock; then
-  echo "==> flake.lock unchanged, nothing to switch"
+if [ "$pkgs" -eq 1 ]; then
+  echo "==> nix-update for own packages in pkgs/"
+  update_local_pkgs
+fi
+
+if git diff --quiet flake.lock pkgs/; then
+  echo "==> flake.lock and pkgs/ unchanged, nothing to switch"
 else
-  git --no-pager diff --stat flake.lock
+  git --no-pager diff --stat flake.lock pkgs/
   echo "==> nh os switch"
   if ! nh os switch --ask "$repo"; then
-    echo "Switch failed or declined; resetting flake.lock" >&2
-    git checkout -- flake.lock
+    echo "Switch failed or declined; resetting flake.lock and pkgs/" >&2
+    git checkout -- flake.lock pkgs/
     exit 1
   fi
-  git add flake.lock
-  git commit -m "flake.lock: update $(date +%F)"
+  # Subject names the updated packages, e.g. "update 2026-12-26: flake.lock, markflowy"
+  changed=$(git diff --name-only flake.lock pkgs/ | sed 's|^pkgs/||; s|\.nix$||' | paste -sd, - | sed 's/,/, /g')
+  git add flake.lock pkgs/
+  git commit -m "update $(date +%F): $changed"
   if [ "$push" -eq 1 ]; then
     git push
   fi

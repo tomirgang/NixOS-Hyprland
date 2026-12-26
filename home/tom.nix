@@ -10,7 +10,8 @@
   frameUpdate = pkgs.writeShellApplication {
     name = "frame-update";
     # sbomnix provides vulnxscan (bundles vulnix and grype, queries OSV)
-    runtimeInputs = with pkgs; [git nix nh sbomnix python3 coreutils gnused jq];
+    # nix-update rewrites version and hashes of the own packages in pkgs/
+    runtimeInputs = with pkgs; [git nix nh nix-update sbomnix python3 coreutils gnused jq];
     runtimeEnv.VULNXSCAN_REPORT = "${./vulnxscan-report.py}";
     text = builtins.readFile ./frame-update.sh;
   };

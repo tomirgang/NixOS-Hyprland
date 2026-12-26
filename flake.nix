@@ -155,7 +155,8 @@
       };
   in {
     packages.${system} = {
-      inherit (pkgs) lean-ctx markflowy kwim kwm;
+      # All own packages: frame-update runs nix-update on these attributes
+      inherit (pkgs) lean-ctx vibe markflowy kwim kwm;
     };
 
     nixosConfigurations = {

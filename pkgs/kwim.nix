@@ -20,7 +20,10 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "kwim";
-    version = "0.2.1-unstable-2026-11-06";
+    # nix-update --version=branch names it after the newest tag (v0.2.0), not
+    # after build.zig.zon (0.2.1-dev); kept in that form so frame-update does
+    # not rewrite it on every run.
+    version = "0.2.0-unstable-2026-11-06";
     __structuredAttrs = true;
     strictDeps = true;
 

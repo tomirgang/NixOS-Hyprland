@@ -22,6 +22,10 @@ A technical record of notable changes. Dates are in UTC.
       cliphist menu, swaync config, self-contained hyprlock config, wallpaper link
     - kitty through `programs.kitty` (Catppuccin Mocha)
     - GNOME Tweaks (`gnome-tweaks`) in `home/gnome.nix`
+    - `frame-update` runs `nix-update` on the own packages in `pkgs/` (lean-ctx,
+      markflowy, vibe: newest release; kwim, kwm: default branch) after the
+      flake update; one commit for `flake.lock` and `pkgs/`, option `--no-pkgs`
+    - `vibe` in `packages.x86_64-linux`, needed by `nix-update --flake`
     - `mount-framedata` and `crow-translate-selection` from `home/scripts/`
 - Changed:
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
