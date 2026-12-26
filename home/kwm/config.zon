@@ -85,11 +85,14 @@
         .grid = .{ .inner_gap = 8, .outer_gap = 6 },
         .monocle = .{ .gap = 6 },
         .deck = .{ .inner_gap = 8, .outer_gap = 6 },
-        .scroller = .{ .inner_gap = 8, .outer_gap = 6 },
+        .scroller = .{ .mfact = 0.9, .inner_gap = 8, .outer_gap = 6 },
         .centered_master = .{ .inner_gap = 8, .outer_gap = 6 },
     },
 
     .bindings = .{
+        // The arrow keys mirror the SUPER binds on H/J/K/L (Left/Down/Up/Right).
+        // Exception: SUPER CTRL Left/Right swaps windows, SUPER CTRL H/L
+        // returns to the master window.
         .key = .{
             // ---- session, modes
             .{ .keysym = "r", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .reload_config } } },
@@ -118,6 +121,18 @@
             .{ .mode = "floating", .keysym = "h", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .left } } } } },
             .{ .mode = "floating", .keysym = "j", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .bottom } } } } },
             .{ .mode = "floating", .keysym = "k", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .top } } } } },
+            .{ .mode = "floating", .keysym = "Right", .modifiers = .{ .mod4 = true }, .event = .{ .repeat = .{ .move = .{ .step = .{ .horizontal = 10 } } } } },
+            .{ .mode = "floating", .keysym = "Left", .modifiers = .{ .mod4 = true }, .event = .{ .repeat = .{ .move = .{ .step = .{ .horizontal = -10 } } } } },
+            .{ .mode = "floating", .keysym = "Down", .modifiers = .{ .mod4 = true }, .event = .{ .repeat = .{ .move = .{ .step = .{ .vertical = 10 } } } } },
+            .{ .mode = "floating", .keysym = "Up", .modifiers = .{ .mod4 = true }, .event = .{ .repeat = .{ .move = .{ .step = .{ .vertical = -10 } } } } },
+            .{ .mode = "floating", .keysym = "Right", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .repeat = .{ .resize = .{ .step = .{ .horizontal = 10 } } } } },
+            .{ .mode = "floating", .keysym = "Left", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .repeat = .{ .resize = .{ .step = .{ .horizontal = -10 } } } } },
+            .{ .mode = "floating", .keysym = "Down", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .repeat = .{ .resize = .{ .step = .{ .vertical = 10 } } } } },
+            .{ .mode = "floating", .keysym = "Up", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .repeat = .{ .resize = .{ .step = .{ .vertical = -10 } } } } },
+            .{ .mode = "floating", .keysym = "Right", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .right } } } } },
+            .{ .mode = "floating", .keysym = "Left", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .left } } } } },
+            .{ .mode = "floating", .keysym = "Down", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .bottom } } } } },
+            .{ .mode = "floating", .keysym = "Up", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .snap = .{ .edge = .top } } } } },
 
             // ---- launchers (Hyprland exec binds)
             // SUPER Return: terminal (kwm default zoom moved to SUPER CTRL Return)
@@ -190,9 +205,18 @@
             .{ .keysym = "l", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .focus_master_return } } },
             .{ .keysym = "j", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .forward } } } } },
             .{ .keysym = "k", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .reverse } } } } },
+            .{ .keysym = "Down", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .forward } } } } },
+            .{ .keysym = "Up", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .reverse } } } } },
+            .{ .keysym = "Down", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .forward, .skip = .floating } } } } },
+            .{ .keysym = "Up", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .reverse, .skip = .floating } } } } },
+            .{ .keysym = "Down", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .forward } } } } },
+            .{ .keysym = "Up", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .reverse } } } } },
             // SUPER CTRL arrows: move window (Hyprland movewindow)
             .{ .keysym = "Right", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .forward } } } } },
             .{ .keysym = "Left", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .{ .swap = .{ .direction = .reverse } } } } },
+            // SUPER SHIFT arrows: focus previous/next window
+            .{ .keysym = "Right", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .forward } } } } },
+            .{ .keysym = "Left", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .focus_iter = .{ .direction = .reverse } } } } },
 
             // ---- outputs (kwm default)
             .{ .keysym = "period", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .focus_output_iter = .{ .direction = .forward } } } } },
@@ -217,6 +241,12 @@
             .{ .keysym = "k", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .top } } } } },
             .{ .keysym = "l", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .right } } } } },
             .{ .keysym = "h", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .left } } } } },
+            .{ .keysym = "Right", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .modify_mfact = .{ .change = .{ .step = 0.01 } } } } } },
+            .{ .keysym = "Left", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .modify_mfact = .{ .change = .{ .step = -0.01 } } } } } },
+            .{ .keysym = "Down", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .bottom } } } } },
+            .{ .keysym = "Up", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .top } } } } },
+            .{ .keysym = "Right", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .right } } } } },
+            .{ .keysym = "Left", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .modify_master_location = .{ .location = .left } } } } },
             // SUPER I / SUPER CTRL D: add/remove master (Hyprland addmaster/removemaster)
             .{ .keysym = "i", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .modify_nmaster = .{ .change = .increase } } } } },
             .{ .keysym = "d", .modifiers = .{ .mod4 = true, .ctrl = true }, .event = .{ .click = .{ .pressed = .{ .modify_nmaster = .{ .change = .decrease } } } } },
@@ -292,7 +322,7 @@
         .{ .app_id = .{ .str = "xdg-desktop-portal-gtk" }, .floating = true },
         .{ .app_id = .{ .str = "blueman-manager" }, .floating = true },
         .{ .app_id = .{ .str = "^(org\\.pulseaudio\\.)?pavucontrol$", .regex = true }, .floating = true },
-        .{ .app_id = .{ .str = "^(kitty|com\\.mitchellh\\.ghostty|Alacritty)$", .regex = true }, .is_terminal = true, .scroller_mfact = 0.8 },
+        .{ .app_id = .{ .str = "^(kitty|com\\.mitchellh\\.ghostty|Alacritty)$", .regex = true }, .is_terminal = true },
     },
 
     // workspaces.lua: dwindle on the laptop panel, scrolling on the HP monitors
