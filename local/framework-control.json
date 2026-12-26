@@ -1,6 +1,6 @@
 {
   "fan": {
-    "mode": "curve",
+    "mode": "disabled",
     "manual": {
       "duty_pct": 20
     },
