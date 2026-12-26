@@ -34,6 +34,18 @@ A technical record of notable changes. Dates are in UTC.
     - EurKEY missing under GNOME: `eu` is listed only in xkeyboard-config's
       `evdev.extras.xml`, so gnome-shell dropped the source; `home/gnome.nix` sets
       `show-all-sources = true`
+    - `update-all` skipped krew: nixpkgs installs the binary as `krew`, not
+      `kubectl-krew`; the step now checks for and runs `krew upgrade`
+    - Build with nixpkgs cdaea04 (2026-12-24), overlays in `modules/overlays.nix`:
+      marshmallow 3.26.1 of `platformio-core` requires flit_core<4 (nixpkgs has
+      4.2.0), upper bound dropped; `npm-lockfile-fix` (build input of drawio)
+      failed the metadata check because `setup.py` declares 0.1.0;
+      `ranger` and `glances` skip the new metadata check; `xarchiver` without
+      `unar` (gnustep-base 1.29.0 no longer configures with clang);
+      `mission-center` gets nvtop also in the new cargo build-dir layout, which
+      otherwise makes build.rs download it; `python3.doc` (via
+      `documentation.doc.enable`) gets the `html_search_scorer` path that
+      Sphinx 9.2 resolves relative to the source root
 
 ## Nov 2026
 

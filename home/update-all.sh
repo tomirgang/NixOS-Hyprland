@@ -4,7 +4,7 @@
 #   3. all cargo crates from `cargo install --list` (crates.io and git sources)
 #   4. garminctl via go install @latest
 #   5. uv tool upgrade --all
-#   6. kubectl krew upgrade
+#   6. krew upgrade
 #   7. frame-update (alias nix_update), options are passed on unchanged
 # A failed step is reported and does not stop the following steps; the exit
 # code is 1 if any step failed. Missing tools are skipped with a notice.
@@ -67,7 +67,8 @@ if have go; then
   step "garminctl" go install github.com/jjuanrivvera/garminctl/cmd/garminctl@latest
 fi
 if have uv; then step "uv tools" uv tool upgrade --all; fi
-if have kubectl-krew; then step "krew plugins" kubectl krew upgrade; fi
+# nixpkgs installs the binary as `krew`, not as the kubectl plugin `kubectl-krew`.
+if have krew; then step "krew plugins" krew upgrade; fi
 
 step "nix_update" frame-update "$@"
 

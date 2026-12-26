@@ -64,5 +64,109 @@
         passthru = (old.passthru or {}) // {saneBackendNames = ["brother4"];};
       });
     })
+
+    # nixpkgs cdaea04 (2026-12-24): python3Packages.flit-core is 4.2.0.
+    # platformio-core pins marshmallow 3.26.1, whose pyproject.toml requires
+    # flit_core<4, so pypaBuildPhase stops with "Unmet dependencies". Drop the
+    # upper bound in the marshmallow of platformio only; the global marshmallow
+    # (4.x, flit_core>=4) stays untouched and comes from the binary cache.
+    # platformio-core calls python3.override with its own packageOverrides,
+    # which replaces any packageOverrides given before; the wrapper composes
+    # ours after the package's (marshmallow 3.26.1 plus the postPatch).
+    # TODO: remove once nixpkgs fixes platformio-core.
+    (final: prev: let
+      relaxFlit = pyFinal: pyPrev: {
+        marshmallow = pyPrev.marshmallow.overridePythonAttrs (old: {
+          postPatch =
+            (old.postPatch or "")
+            + ''
+              substituteInPlace pyproject.toml --replace-fail '"flit_core<4"' '"flit_core"'
+            '';
+        });
+      };
+      python3 =
+        prev.python3
+        // {
+          override = args:
+            prev.python3.override (args
+              // {
+                packageOverrides =
+                  prev.lib.composeExtensions
+                  (args.packageOverrides or (_: _: {}))
+                  relaxFlit;
+              });
+        };
+    in {
+      platformio-core = prev.platformio-core.override {inherit python3;};
+    })
+
+    # npm-lockfile-fix 0.1.1 (build input of drawio) fails the new
+    # pythonMetadataCheckPhase: setup.py still declares version 0.1.0.
+    # TODO: remove once nixpkgs fixes npm-lockfile-fix.
+    (final: prev: {
+      npm-lockfile-fix = prev.npm-lockfile-fix.overridePythonAttrs (old: {
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            substituteInPlace setup.py --replace-fail 'version="0.1.0"' 'version="${old.version}"'
+          '';
+      });
+    })
+
+    # pythonMetadataCheckPhase (nixpkgs cdaea04): ranger installs its metadata as
+    # ranger-fm, glances 5.0.0.1 declares 5.0.0 in its metadata.
+    # TODO: remove once nixpkgs fixes both packages.
+    (final: prev: {
+      ranger = prev.ranger.overridePythonAttrs {dontCheckPythonMetadata = true;};
+      glances = prev.glances.overridePythonAttrs {dontCheckPythonMetadata = true;};
+    })
+
+    # gnustep-base 1.29.0 no longer configures (clang rejects
+    # -fconstant-string-class). xarchiver pulls it in only through unar, its
+    # fallback extractor; 7z, unzip and tar remain. emptyDirectory keeps the
+    # wrapper's PATH entry harmless.
+    # TODO: remove once nixpkgs fixes gnustep-base.
+    (final: prev: {
+      xarchiver = prev.xarchiver.override {unar = final.emptyDirectory;};
+    })
+
+    # python3.doc (pulled in by documentation.doc.enable through the "doc"
+    # output): Sphinx 9.2 resolves html_search_scorer relative to the working
+    # directory (source root), not to Doc/. Overriding python314 itself keeps
+    # the interpreter derivation unchanged (passthru only), and python3 plus
+    # every withPackages env refer to it.
+    # TODO: remove once nixpkgs fixes the cpython doc build.
+    (final: prev: {
+      python314 = prev.python314.overrideAttrs (old: {
+        passthru =
+          old.passthru
+          // {
+            doc = old.passthru.doc.overrideAttrs {
+              postPatch = ''
+                substituteInPlace Doc/conf.py --replace-fail \
+                  'html_search_scorer = "tools/static/search_scorer.js"' \
+                  'html_search_scorer = "Doc/tools/static/search_scorer.js"'
+              '';
+            };
+          };
+      });
+    })
+
+    # mission-center 1.2.0 with cargo 1.100: the build-dir layout is now
+    # build/<crate>/<hash>/out, so magpie's build.rs looks for nvtop in
+    # build/magpie-platform-linux/native instead of build/native, where the
+    # nixpkgs postPatch places it, and tries to download it. Copy it there too.
+    # TODO: remove once nixpkgs adapts mission-center.
+    (final: prev: {
+      mission-center = prev.mission-center.overrideAttrs (old: {
+        postPatch =
+          old.postPatch
+          + ''
+            NATIVE=$NIX_BUILD_TOP/source/build/subprojects/magpie/src/debug/build
+            mkdir -p "$NATIVE/magpie-platform-linux"
+            cp -r "$NATIVE/native" "$NATIVE/magpie-platform-linux/native"
+          '';
+      });
+    })
   ];
 }

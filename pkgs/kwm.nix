@@ -27,15 +27,15 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "kwm";
-    version = "0.3.0-unstable-2026-11-14";
+    version = "0.3.0-unstable-2026-12-25";
     __structuredAttrs = true;
     strictDeps = true;
 
     src = fetchFromGitHub {
       owner = "kewuaa";
       repo = "kwm";
-      rev = "8dafe7ec636894131521990c2effa3daa09eb205";
-      hash = "sha256-3uDLdkltKwMcUG+qGpQtz1OZGln4BrYSzRXTMZVD0qk=";
+      rev = "ad495eefc65975d4cdb499a4531852e082371594";
+      hash = "sha256-pSoAix046LaCqToMCPOCyVyGyWtI5ky5m+sRnFmpnMk=";
     };
 
     zigDeps = zig.fetchDeps {
