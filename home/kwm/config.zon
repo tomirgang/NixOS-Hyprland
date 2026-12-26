@@ -100,6 +100,8 @@
             // CTRL ALT L: lock; hyprlock uses the PAM service with YubiKey
             // (local/security.nix)
             .{ .keysym = "l", .modifiers = .{ .ctrl = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pidof hyprlock || hyprlock" } } } } },
+            // SUPER SHIFT P: power menu
+            .{ .keysym = "p", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || case \"$(printf 'Sperren\\nBereitschaft\\nNeustart\\nAusschalten' | rofi -dmenu -i -p power)\" in Sperren) loginctl lock-session;; Bereitschaft) systemctl suspend;; Neustart) systemctl reboot;; Ausschalten) systemctl poweroff;; esac" } } } } },
             .{ .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "passthrough" } } } } },
             .{ .mode = "passthrough", .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "default" } } } } },
 
