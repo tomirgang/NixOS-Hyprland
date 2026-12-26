@@ -21,6 +21,7 @@ A technical record of notable changes. Dates are in UTC.
     - kwm session tools in `home/river.nix`: rofi with rofi-calc and rofi-emoji,
       cliphist menu, swaync config, self-contained hyprlock config, wallpaper link
     - kitty through `programs.kitty` (Catppuccin Mocha)
+    - GNOME Tweaks (`gnome-tweaks`) in `home/gnome.nix`
     - `mount-framedata` and `crow-translate-selection` from `home/scripts/`
 - Changed:
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`

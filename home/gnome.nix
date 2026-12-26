@@ -24,7 +24,11 @@
 in {
   # Tray icons (KeePassXC, Nextcloud, nm-applet): StatusNotifierWatcher for
   # GNOME, which the Nextcloud unit and the KeePassXC autostart wait for.
-  home.packages = [pkgs.gnomeExtensions.appindicator];
+  home.packages = [
+    pkgs.gnomeExtensions.appindicator
+    # Settings GNOME Settings does not expose (fonts, titlebar buttons, extensions)
+    pkgs.gnome-tweaks
+  ];
 
   # swaync would compete with gnome-shell for org.freedesktop.Notifications.
   # Drop-in only, the unit itself comes from the swaync package.
