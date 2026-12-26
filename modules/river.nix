@@ -9,7 +9,7 @@
 # login does not leak in. kwm runs `uwsm finalize` at startup
 # (home/kwm/config.zon).
 #
-# User configuration (kwm, kwim, way-displays, swayidle, waybar, rofi,
+# User configuration (kwm, kwim, kanshi, swayidle, waybar, rofi,
 # swaync, hyprlock) lives in home/river.nix.
 {
   config,

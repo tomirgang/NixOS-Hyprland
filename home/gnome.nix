@@ -37,16 +37,41 @@ in {
     ConditionEnvironment=!XDG_CURRENT_DESKTOP=GNOME
   '';
 
+  # GDM preselects the session stored in AccountsService, which it sets to
+  # the last one used. After a GNOME login it goes back to river/kwm, so GNOME
+  # stays an explicit choice (services.displayManager.defaultSession in
+  # local/security.nix). The user may change their own entry (polkit
+  # org.freedesktop.accounts.change-own-user-data), no prompt.
+  systemd.user.services.gdm-default-session = {
+    Unit = {
+      Description = "Preselect river/kwm in GDM for the next login";
+      ConditionEnvironment = "XDG_CURRENT_DESKTOP=GNOME";
+      After = ["graphical-session.target"];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = pkgs.writeShellScript "gdm-default-session" ''
+        user=$(${pkgs.systemd}/bin/busctl --system call org.freedesktop.Accounts \
+          /org/freedesktop/Accounts org.freedesktop.Accounts FindUserByName s "$USER" \
+          | ${pkgs.gawk}/bin/awk '{gsub(/"/, "", $2); print $2}')
+        exec ${pkgs.systemd}/bin/busctl --system call org.freedesktop.Accounts "$user" \
+          org.freedesktop.Accounts.User SetSession s kwm-uwsm
+      '';
+    };
+    Install.WantedBy = ["graphical-session.target"];
+  };
+
   dconf.settings =
     {
       "org/gnome/shell".enabled-extensions = [pkgs.gnomeExtensions.appindicator.extensionUuid];
 
-      # Keyboard: kb_layout "eu,us,de", kb_model pc105, Alt+Shift switches the
-      # layout (KeyboardLayout.sh on ALT+Shift_L/R), repeat 50/s after 300 ms,
-      # numlock on.
+      # Keyboard: kb_layout "eu,us,de", kb_model pc105, repeat 50/s after
+      # 300 ms, numlock on. Left Alt + left Shift switches the layout; the
+      # right-hand pair is left out because right Alt is AltGr in EurKEY and
+      # AltGr+Shift types uppercase special characters (home/kwm/kwim.zon).
       "org/gnome/desktop/input-sources" = {
         sources = [(mkTuple ["xkb" "eu"]) (mkTuple ["xkb" "us"]) (mkTuple ["xkb" "de"])];
-        xkb-options = ["grp:alt_shift_toggle"];
+        xkb-options = ["grp:lalt_lshift_toggle"];
         per-window = false;
         # EurKEY ("eu") is listed only in xkeyboard-config's evdev.extras.xml.
         # gnome-desktop reads the extras only with show-all-sources; without

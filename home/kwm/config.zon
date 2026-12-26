@@ -12,8 +12,9 @@
 //   - shadow colours of user_decorations  -> border colours
 //   - layout scrolling, dwindle on eDP-1  -> scroller, tile on eDP-1
 //   - cursor Bibata-Modern-Classic 24
-//   - exec_once of user_startup.lua and the KooL startup: monitors
-//     (way-displays), idle (swayidle), clipboard history, wallpaper, bar;
+//   - exec_once of user_startup.lua and the KooL startup: idle (swayidle),
+//     clipboard history, wallpaper, bar; monitors through the kanshi user
+//     unit (home/river.nix);
 //     KeePassXC and FrameData via XDG autostart (home/autostart.nix)
 //   - keybinds of system_keybinds.lua/user_keybinds.lua where an equivalent
 //     exists; kwm's own binds stay on their default keys unless a Hyprland
@@ -24,8 +25,6 @@
         // uwsm waits for WAYLAND_DISPLAY in the user manager, otherwise the
         // session unit times out (modules/river.nix)
         .{ "uwsm", "finalize" },
-        // monitor layout and lid handling (~/.config/way-displays/cfg.yaml)
-        .{ "way-displays" },
         // Notice after 9 min, lock after 10 min, outputs off after 12 min,
         // lock before sleep, outputs on after resume. The lock itself is
         // hyprlock (PAM prompt for the YubiKey, home/river.nix). swayidle

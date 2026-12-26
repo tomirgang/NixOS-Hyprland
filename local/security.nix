@@ -134,11 +134,16 @@ in {
   };
 
   # Login: GDM lists every session of services.displayManager.sessionPackages
-  # (GNOME, river/kwm) and remembers the last choice per user. The
-  # YubiKey works there through gdm-password, which NixOS builds as a substack
-  # of login (u2fLogin above): PIN prompt and touch cue appear in the greeter,
-  # and the same applies to the GNOME unlock.
+  # (GNOME, river/kwm). The YubiKey works there through gdm-password, which
+  # NixOS builds as a substack of login (u2fLogin above): PIN prompt and touch
+  # cue appear in the greeter, and the same applies to the GNOME unlock.
   services.displayManager.gdm.enable = useGdm;
+  # river/kwm is preselected, GNOME only on explicit choice. GDM remembers the
+  # last session per user in AccountsService; NixOS overwrites it with this
+  # value at every GDM start (set-session in preStart), and a GNOME login sets
+  # it back right away (home/gnome.nix), so a logout from GNOME also returns
+  # to river/kwm. Session name from modules/river.nix.
+  services.displayManager.defaultSession = "kwm-uwsm";
 
   # Fallback (useGdm = false): greetd with tuigreet. F3 selects the session;
   # the last choice is remembered, --cmd is the default before any choice.
