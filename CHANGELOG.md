@@ -16,6 +16,8 @@ A technical record of notable changes. Dates are in UTC.
     - Home: `~/Hyprland-Dots`, `~/.config/hypr` and other KooL configs, archived in
       `~/Archiv/kool-desktop-2026-12-25.tar.gz`
 - Added:
+    - Audio profile `output:analog+hdmi-all+input:analog` for the internal sound card
+      in `local/framework.nix`: analog and HDMI 1-4 as simultaneous sinks
     - Adwaita window decorations for Qt apps under GNOME (`qadwaitadecorations-qt6`,
       `QT_WAYLAND_DECORATION=adwaita`)
     - kwm session tools in `home/river.nix`: rofi with rofi-calc and rofi-emoji,

@@ -2,7 +2,35 @@
 # framework-control, energy (NixOS.md 2.5).
 # The nixos-hardware profile is imported in flake.nix for nixosConfigurations.frame
 # only, so that frame-vm evaluates without it.
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: let
+  # The stock profile set opens either the analog or one HDMI output. This adds
+  # one profile with all of them, so that each output is a sink of its own and
+  # streams can be moved without a profile change. The codec has no digital input.
+  # Priority above analog duplex (6565) makes it the default.
+  allOutputsProfile = pkgs.writeText "all-outputs-profile.conf" ''
+
+    [Profile output:analog+hdmi-all+input:analog]
+    description = Analog + HDMI 1-4 Output + Analog Input
+    output-mappings = analog-stereo hdmi-stereo hdmi-stereo-extra1 hdmi-stereo-extra2 hdmi-stereo-extra3
+    input-mappings = analog-stereo
+    priority = 7000
+  '';
+  profileSet = pkgs.runCommand "frame-profile-set.conf" {} ''
+    cat ${config.services.pipewire.package}/share/alsa-card-profile/mixer/profile-sets/default.conf \
+      ${allOutputsProfile} > $out
+  '';
+in {
+  services.pipewire.wireplumber.extraConfig."51-frame-profile-set"."monitor.alsa.rules" = [
+    {
+      matches = [{"device.name" = "alsa_card.pci-0000_00_1f.3";}];
+      actions.update-props."device.profile-set" = "${profileSet}";
+    }
+  ];
+
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics = {
