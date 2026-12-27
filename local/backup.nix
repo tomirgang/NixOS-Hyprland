@@ -80,7 +80,7 @@ in {
       touch $out
     '';
 
-    environment.systemPackages = [pkgs.borgbackup pkgs.borgmatic sysinfoDump];
+    environment.systemPackages = [pkgs.borgbackup pkgs.borgmatic pkgs.restic sysinfoDump];
 
     environment.etc."borgmatic/patterns-system-nixos".source = ./patterns-system-nixos;
     environment.etc."borgmatic/patterns-data".source = ./patterns-data;

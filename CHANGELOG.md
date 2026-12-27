@@ -27,6 +27,7 @@ A technical record of notable changes. Dates are in UTC.
       flake update; one commit for `flake.lock` and `pkgs/`, option `--no-pkgs`
     - `vibe` in `packages.x86_64-linux`, needed by `nix-update --flake`
     - `mount-framedata` and `crow-translate-selection` from `home/scripts/`
+    - `restic` in `local/backup.nix` (command only, no job or repository configured)
 - Changed:
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
     - `docs/HYPRLAND-REMOVAL.md` records the replacements and the open session tests
