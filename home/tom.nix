@@ -48,6 +48,9 @@ in {
       update_all = "update-all";
     };
     initExtra = ''
+      # Terminals start non-login shells, which skip ~/.profile and with it
+      # home.sessionPath; the file guards itself against repeated sourcing.
+      . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
       fastfetch -c $HOME/.config/fastfetch/config-compact.jsonc
       # Imperative additions (lean-ctx hook, rtk, local tweaks)
       [ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"

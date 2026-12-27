@@ -40,6 +40,9 @@ A technical record of notable changes. Dates are in UTC.
       `show-all-sources = true`
     - `update-all` skipped krew: nixpkgs installs the binary as `krew`, not
       `kubectl-krew`; the step now checks for and runs `krew upgrade`
+    - `home.sessionPath` (`~/.krew/bin`, `~/.cargo/bin`) missing in terminals:
+      non-login shells skip `~/.profile`; `.bashrc` now sources
+      `hm-session-vars.sh`
     - Build with nixpkgs cdaea04 (2026-12-24), overlays in `modules/overlays.nix`:
       marshmallow 3.26.1 of `platformio-core` requires flit_core<4 (nixpkgs has
       4.2.0), upper bound dropped; `npm-lockfile-fix` (build input of drawio)
