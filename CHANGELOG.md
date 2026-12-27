@@ -53,6 +53,9 @@ A technical record of notable changes. Dates are in UTC.
     - Build with nixpkgs 08188e7 (2026-12-26): `mission-center` overlay removed;
       nixpkgs now places nvtop in the new cargo build-dir layout itself, and the
       `cp` in the overlay failed on the missing old directory
+    - No polkit agent under kwm: soteria exited because UWSM does not export
+      `XDG_SESSION_ID` to the user manager; `modules/river.nix` starts it through
+      a wrapper that takes the session from logind
 
 ## Nov 2026
 

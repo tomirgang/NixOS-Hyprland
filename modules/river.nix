@@ -13,6 +13,7 @@
 # swaync, hyprlock) lives in home/river.nix.
 {
   config,
+  lib,
   pkgs,
   username,
   ...
@@ -30,6 +31,14 @@
     '';
     derivationArgs.passthru.providedSessions = ["kwm-uwsm"];
   };
+
+  # soteria exits without XDG_SESSION_ID, and UWSM never exports that variable
+  # to the user manager. Take the graphical session of the user from logind.
+  soteriaSession = pkgs.writeShellScript "soteria-session" ''
+    XDG_SESSION_ID=$(${config.systemd.package}/bin/loginctl show-user "$UID" --property=Display --value)
+    export XDG_SESSION_ID
+    exec ${lib.getExe config.security.soteria.package}
+  '';
 in {
   environment.systemPackages = with pkgs; [
     river
@@ -47,6 +56,7 @@ in {
   # graphical-session.target; GNOME has its own agent in gnome-shell.
   security.soteria.enable = true;
   systemd.user.services.polkit-soteria.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=kwm:wlroots";
+  systemd.user.services.polkit-soteria.serviceConfig.ExecStart = lib.mkForce soteriaSession;
   # Polkit agents register with polkitd once at startup; a polkitd restart
   # (nixos-rebuild switch) drops the registration. Restart the agent of the
   # user session once polkitd is ready again; try-restart is a no-op when the
