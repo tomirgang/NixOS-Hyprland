@@ -151,22 +151,5 @@
           };
       });
     })
-
-    # mission-center 1.2.0 with cargo 1.100: the build-dir layout is now
-    # build/<crate>/<hash>/out, so magpie's build.rs looks for nvtop in
-    # build/magpie-platform-linux/native instead of build/native, where the
-    # nixpkgs postPatch places it, and tries to download it. Copy it there too.
-    # TODO: remove once nixpkgs adapts mission-center.
-    (final: prev: {
-      mission-center = prev.mission-center.overrideAttrs (old: {
-        postPatch =
-          old.postPatch
-          + ''
-            NATIVE=$NIX_BUILD_TOP/source/build/subprojects/magpie/src/debug/build
-            mkdir -p "$NATIVE/magpie-platform-linux"
-            cp -r "$NATIVE/native" "$NATIVE/magpie-platform-linux/native"
-          '';
-      });
-    })
   ];
 }

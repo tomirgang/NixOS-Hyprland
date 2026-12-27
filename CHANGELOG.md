@@ -50,6 +50,9 @@ A technical record of notable changes. Dates are in UTC.
       otherwise makes build.rs download it; `python3.doc` (via
       `documentation.doc.enable`) gets the `html_search_scorer` path that
       Sphinx 9.2 resolves relative to the source root
+    - Build with nixpkgs 08188e7 (2026-12-26): `mission-center` overlay removed;
+      nixpkgs now places nvtop in the new cargo build-dir layout itself, and the
+      `cp` in the overlay failed on the missing old directory
 
 ## Nov 2026
 
