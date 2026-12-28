@@ -69,6 +69,10 @@
 
     .sloppy_focus = true,
 
+    // Programs started from a terminal must not hide it (kwm default: true).
+    // SUPER A swallows a single window by hand.
+    .auto_swallow = false,
+
     .border = .{
         .width = 1,
         .color = .{
@@ -315,7 +319,7 @@
     },
 
     // Floating windows from system_window_rules.lua (blueman, pavucontrol) plus
-    // the kwm defaults for dialogs; terminals can be swallowed.
+    // the kwm defaults for dialogs; terminals can be swallowed by hand (SUPER A).
     .window_rules = .{
         .{ .app_id = .{ .str = "", .match_null = true }, .floating = true },
         .{ .app_id = .{ .str = "zenity" }, .floating = true },
