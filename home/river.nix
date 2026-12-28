@@ -114,7 +114,7 @@
           ;;
         next) apply "$(((index + 1) % ''${#layouts[@]}))" ;;
         menu)
-          pkill rofi && exit 0
+          pkill '^[.]?rofi' && exit 0
           choice="$(printf '%s\n' "''${layouts[@]^^}" |
             rofi -dmenu -i -no-custom -format i -selected-row "$index" -p layout)" || exit 0
           apply "$choice"

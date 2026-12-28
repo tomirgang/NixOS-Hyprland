@@ -107,7 +107,7 @@
             // (local/security.nix)
             .{ .keysym = "l", .modifiers = .{ .ctrl = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pidof hyprlock || hyprlock" } } } } },
             // SUPER SHIFT P: power menu
-            .{ .keysym = "p", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || case \"$(printf 'Sperren\\nBereitschaft\\nNeustart\\nAusschalten' | rofi -dmenu -i -p power)\" in Sperren) loginctl lock-session;; Bereitschaft) systemctl suspend;; Neustart) systemctl reboot;; Ausschalten) systemctl poweroff;; esac" } } } } },
+            .{ .keysym = "p", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill '^[.]?rofi' || case \"$(printf 'Sperren\\nBereitschaft\\nNeustart\\nAusschalten' | rofi -dmenu -i -p power)\" in Sperren) loginctl lock-session;; Bereitschaft) systemctl suspend;; Neustart) systemctl reboot;; Ausschalten) systemctl poweroff;; esac" } } } } },
             .{ .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "passthrough" } } } } },
             .{ .mode = "passthrough", .keysym = "Escape", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .switch_mode = .{ .mode = "default" } } } } },
 
@@ -143,7 +143,7 @@
             .{ .keysym = "Return", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "kitty" } } } } } },
             .{ .keysym = "Return", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "kitty" } } } } } },
             // SUPER D: app launcher (kwm default deck layout moved to SUPER ALT D)
-            .{ .keysym = "d", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show drun" } } } } },
+            .{ .keysym = "d", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill '^[.]?rofi' || rofi -show drun" } } } } },
             // SUPER E: file manager
             .{ .keysym = "e", .modifiers = .{ .mod4 = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "thunar" } } } } } },
             // SUPER B: default browser (kwm default toggle_bar moved to SUPER CTRL ALT B)
@@ -153,9 +153,9 @@
             // SUPER ALT V / E / C: clipboard history (cliphist), emoji and
             // calculator (rofi plugins, home/river.nix). Emoji and result go to
             // the clipboard.
-            .{ .keysym = "v", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || cliphist list | rofi -dmenu -i -p clipboard -display-columns 2 | cliphist decode | wl-copy" } } } } },
-            .{ .keysym = "e", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show emoji -emoji-mode copy" } } } } },
-            .{ .keysym = "c", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill rofi || rofi -show calc -no-show-match -no-sort -calc-command \"echo -n '{result}' | wl-copy\"" } } } } },
+            .{ .keysym = "v", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill '^[.]?rofi' || cliphist list | rofi -dmenu -i -p clipboard -display-columns 2 | cliphist decode | wl-copy" } } } } },
+            .{ .keysym = "e", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill '^[.]?rofi' || rofi -show emoji -emoji-mode copy" } } } } },
+            .{ .keysym = "c", .modifiers = .{ .mod4 = true, .mod1 = true }, .event = .{ .click = .{ .pressed = .{ .spawn_shell = .{ .cmd = "pkill '^[.]?rofi' || rofi -show calc -no-show-match -no-sort -calc-command \"echo -n '{result}' | wl-copy\"" } } } } },
             // SUPER SHIFT N: notification panel
             .{ .keysym = "n", .modifiers = .{ .mod4 = true, .shift = true }, .event = .{ .click = .{ .pressed = .{ .spawn = .{ .argv = .{ "swaync-client", "-t", "-sw" } } } } } },
             // SUPER Print / SUPER F6: screenshot of everything, SUPER SHIFT Print: area.
