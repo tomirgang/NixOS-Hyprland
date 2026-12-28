@@ -71,6 +71,59 @@
     '';
   };
 
+  # Keyboard layout for waybar (custom/layout in home/kwm/waybar.jsonc).
+  # waybar's own language modules only support other compositors. The short
+  # names come from the kwim config, so the list is kept in one place.
+  # river tracks the layout per keyboard: shown is the built-in one (the first
+  # one if it is missing), next and menu set all keyboards.
+  kwimLayout = pkgs.writeShellApplication {
+    name = "kwim-layout";
+    runtimeInputs = with pkgs; [kwim rofi gawk gnused coreutils procps];
+    text = ''
+      config="''${XDG_CONFIG_HOME:-$HOME/.config}/kwim/config.zon"
+      IFS=, read -ra layouts < <(sed -n 's/^ *\.layout = "\([^"]*\)".*/\1/p' "$config")
+
+      # prints "<index> <name>"
+      current() {
+        kwim list xkb-keyboard | awk '
+          /^name: / { builtin = /AT Translated Set 2/ }
+          /^layout: / {
+            sub(/^layout: \(index: /, ""); sub(/, name: /, " "); sub(/\)$/, "")
+            if (result == "" || builtin) result = $0
+          }
+          END { print result }
+        '
+      }
+      apply() {
+        # Not "kwim apply xkb-keyboard --layout": without --keymap-options it
+        # also replaces the keymap with plain "us", which drops the other
+        # layouts. A config with only .layout leaves the keymap alone.
+        rule="$(mktemp --suffix=.zon)"
+        trap 'rm -f "$rule"' EXIT
+        echo ".{ .xkb_keyboard_rules = .{ .{ .layout = .{ .index = $1 } } } }" > "$rule"
+        # kwim logs every keyboard to stderr
+        kwim -c "$rule" 2>/dev/null
+      }
+
+      read -r index name < <(current)
+      case "''${1:-}" in
+        status)
+          # waybar: first line text, second line tooltip
+          label="''${layouts[index]}"
+          printf '%s\n%s\n' "''${label^^}" "$name"
+          ;;
+        next) apply "$(((index + 1) % ''${#layouts[@]}))" ;;
+        menu)
+          pkill rofi && exit 0
+          choice="$(printf '%s\n' "''${layouts[@]^^}" |
+            rofi -dmenu -i -no-custom -format i -selected-row "$index" -p layout)" || exit 0
+          apply "$choice"
+          ;;
+        *) echo "usage: kwim-layout status|next|menu" >&2; exit 2 ;;
+      esac
+    '';
+  };
+
   mocha = {
     text = "rgb(cdd6f4)";
     subtext = "rgb(a6adc8)";
@@ -89,6 +142,7 @@ in {
     # enables hypridle. PAM service hyprlock: local/security.nix.
     hyprlock
     waybar
+    kwimLayout # keyboard layout in waybar
     swaynotificationcenter
     rofi
     cliphist

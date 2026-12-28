@@ -30,6 +30,8 @@ A technical record of notable changes. Dates are in UTC.
     - `vibe` in `packages.x86_64-linux`, needed by `nix-update --flake`
     - `mount-framedata` and `crow-translate-selection` from `home/scripts/`
     - `restic` in `local/backup.nix` (command only, no job or repository configured)
+    - Keyboard layout in waybar (`kwim-layout` in `home/river.nix`): left click
+      switches to the next layout, right click opens a rofi menu
 - Changed:
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
     - `docs/HYPRLAND-REMOVAL.md` records the replacements and the open session tests

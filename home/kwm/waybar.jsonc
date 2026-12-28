@@ -8,7 +8,7 @@
   "height": 26,
   "modules-left": ["idle_inhibitor", "power-profiles-daemon"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "temperature", "backlight", "pulseaudio", "network", "bluetooth", "battery", "tray"],
+  "modules-right": ["cpu", "memory", "temperature", "backlight", "pulseaudio", "network", "bluetooth", "battery", "custom/layout", "tray"],
 
   "idle_inhibitor": {
     "format": "{icon}",
@@ -50,6 +50,15 @@
     "format": "{icon} {capacity}%",
     "format-charging": "󰂄 {capacity}%",
     "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+  // Keyboard layout (kwim-layout, home/river.nix). Polled, because left Alt +
+  // left Shift switches inside river without notifying waybar.
+  "custom/layout": {
+    "exec": "kwim-layout status",
+    "interval": 1,
+    "format": "󰌌 {}",
+    "on-click": "kwim-layout next",
+    "on-click-right": "kwim-layout menu"
   },
   "tray": { "spacing": 8 }
 }
