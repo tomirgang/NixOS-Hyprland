@@ -6,14 +6,14 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lean-ctx";
-  version = "3.12.30";
+  version = "3.12.31";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-dDyuI8djhJ/yBafXuZj+c/AQx5b5QVh7fM3mbKoVLNY=";
+    hash = "sha256-gJGoOm6VUwvHESiE3yRk3hZKyyvX7xaeejZnj1Pokes=";
   };
 
-  cargoHash = "sha256-E753xCPO/Sfit+O4hn7ZshLZS+PIiB7/pqvMcfHGVdE=";
+  cargoHash = "sha256-EOcguXejv5+sLHpmhEyvhWNKdj3akCg0KSgfkU1Qqrw=";
 
   # Since nixpkgs f4a03c0 the cargo setup hook forces *-sys crates onto system
   # libraries (zstd, aws-lc, a sentinel JEMALLOC_OVERRIDE). lean-ctx needs the
