@@ -100,19 +100,6 @@
       platformio-core = prev.platformio-core.override {inherit python3;};
     })
 
-    # npm-lockfile-fix 0.1.1 (build input of drawio) fails the new
-    # pythonMetadataCheckPhase: setup.py still declares version 0.1.0.
-    # TODO: remove once nixpkgs fixes npm-lockfile-fix.
-    (final: prev: {
-      npm-lockfile-fix = prev.npm-lockfile-fix.overridePythonAttrs (old: {
-        postPatch =
-          (old.postPatch or "")
-          + ''
-            substituteInPlace setup.py --replace-fail 'version="0.1.0"' 'version="${old.version}"'
-          '';
-      });
-    })
-
     # pythonMetadataCheckPhase (nixpkgs cdaea04): ranger installs its metadata as
     # ranger-fm, glances 5.0.0.1 declares 5.0.0 in its metadata.
     # TODO: remove once nixpkgs fixes both packages.
