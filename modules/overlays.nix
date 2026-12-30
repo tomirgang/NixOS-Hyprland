@@ -54,17 +54,6 @@
       });
     })
 
-    # nixpkgs e713fda (2026-11-29): hardware.sane now requires every extra
-    # backend to set passthru.saneBackendNames, but brscan4 does not, so
-    # evaluation of environment.etc fails. The package writes "brother4" to
-    # its etc/sane.d/dll.conf, which is the backend name.
-    # TODO: remove once nixpkgs sets saneBackendNames for brscan4.
-    (final: prev: {
-      brscan4 = prev.brscan4.overrideAttrs (old: {
-        passthru = (old.passthru or {}) // {saneBackendNames = ["brother4"];};
-      });
-    })
-
     # nixpkgs cdaea04 (2026-12-24): python3Packages.flit-core is 4.2.0.
     # platformio-core pins marshmallow 3.26.1, whose pyproject.toml requires
     # flit_core<4, so pypaBuildPhase stops with "Unmet dependencies". Drop the

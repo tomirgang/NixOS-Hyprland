@@ -64,6 +64,7 @@ A technical record of notable changes. Dates are in UTC.
     - Build with nixpkgs c4761e9 (2026-12-28): `npm-lockfile-fix` overlay removed;
       nixpkgs now corrects the version in `setup.py` itself, and the second
       `substituteInPlace` in the overlay no longer found the pattern
+    - `brscan4` overlay removed; nixpkgs c4761e9 sets `saneBackendNames` itself
     - No polkit agent under kwm: soteria exited because UWSM does not export
       `XDG_SESSION_ID` to the user manager; `modules/river.nix` starts it through
       a wrapper that takes the session from logind
