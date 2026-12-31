@@ -33,6 +33,7 @@ A technical record of notable changes. Dates are in UTC.
     - Keyboard layout in waybar (`kwim-layout` in `home/river.nix`): left click
       switches to the next layout, right click opens a rofi menu
 - Changed:
+    - Zed: AI features are off by default (`disable_ai = true` in `home/ai.nix`)
     - greetd fallback starts kwm; nh flake path is `~/git/nixos-config`
     - `docs/HYPRLAND-REMOVAL.md` records the replacements and the open session tests
     - kwm: windows in the scroller layout are 90% of the output width (terminals

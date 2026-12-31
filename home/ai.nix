@@ -109,13 +109,15 @@ in {
 
   # Zed: the package comes from local/apps.nix. Mutable settings: these keys
   # are merged into settings.json on every activation, everything else stays
-  # editable in Zed. disable_ai = false is required for edit predictions.
+  # editable in Zed. disable_ai = true switches off all AI features (agent,
+  # edit predictions) by default; the Ollama keys only take effect after it is
+  # set to false in Zed, which lasts until the next activation.
   programs.zed-editor = {
     enable = true;
     package = null;
     mutableUserSettings = true;
     userSettings = {
-      disable_ai = false;
+      disable_ai = true;
       features.edit_prediction_provider = "ollama";
       edit_predictions.ollama = {
         api_url = ollamaUrl;
