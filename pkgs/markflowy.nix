@@ -55,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out
     cp -r usr/* $out/
+    # Absolute path: the app writes its own launcher to ~/.local/bin/markflowy
+    # with a fixed store path, which shadows this package in PATH after updates.
+    substituteInPlace $out/share/applications/*.desktop \
+      --replace-fail "Exec=markflowy" "Exec=$out/bin/markflowy"
     runHook postInstall
   '';
 
