@@ -34,6 +34,7 @@ in {
     ./river.nix
     ./autostart.nix
     ./ai.nix
+    ./rustdesk.nix
   ];
 
   programs.bash = {

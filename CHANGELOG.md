@@ -7,6 +7,8 @@ A technical record of notable changes. Dates are in UTC.
 - Added:
     - RustDesk (`rustdesk-flutter`) in `local/apps.nix`: client only, no system
       service and no firewall ports
+    - RustDesk options in `home/rustdesk.nix`: own server `rustdesk.irgang.eu`,
+      incoming sessions only after a click; the server key stays outside the repository
 
 ## Dec 2026
 
