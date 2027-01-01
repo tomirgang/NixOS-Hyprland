@@ -2,6 +2,12 @@
 
 A technical record of notable changes. Dates are in UTC.
 
+## Jan 2027
+
+- Added:
+    - RustDesk (`rustdesk-flutter`) in `local/apps.nix`: client only, no system
+      service and no firewall ports
+
 ## Dec 2026
 
 - Removed:

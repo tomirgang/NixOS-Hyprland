@@ -98,6 +98,10 @@ in {
     inetutils
     wireguard-tools
 
+    # Remote support (TeamViewer: services.teamviewer below). Flutter build:
+    # the plain rustdesk package has the old Sciter UI and is not in the binary cache.
+    rustdesk-flutter
+
     # Imaging (balena-etcher is not reliably in nixpkgs)
     bmaptool
     caligula
