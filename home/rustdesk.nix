@@ -9,11 +9,16 @@
   ...
 }: let
   options = {
-    # ID server; the relay (hbbr) has the same name and stays empty, the API
-    # server exists only in the Pro edition.
+    # ID server; the relay (hbbr) has the same name and stays empty.
     custom-rendezvous-server = "rustdesk.irgang.eu";
     relay-server = "";
-    api-server = "";
+    # The open source server has no API. Left empty, the client derives
+    # http://<ID server>:21114 and keeps sending heartbeat, system information
+    # and audit requests there. It skips all three for a host of rustdesk.com
+    # (is_public in src/common.rs, heartbeat_url in src/hbbs_http/sync.rs,
+    # checked in 1.5.5), so the public default is set and nothing is sent. Do
+    # not log in to an account in the client, that would use this server.
+    api-server = "https://admin.rustdesk.com";
     # Incoming sessions need a click on this machine; the default also
     # accepts a password.
     approve-mode = "click";
