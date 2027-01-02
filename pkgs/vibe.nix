@@ -28,11 +28,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "vibe";
-  version = "3.4.0";
+  version = "3.5.0";
 
   src = fetchurl {
     url = "https://github.com/thewh1teagle/vibe/releases/download/v${finalAttrs.version}/vibe_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-tw3VA3tQ3TzQZ0J4Bd9hUS1vw1BRDg2E+aKLynz+QUI=";
+    hash = "sha256-B0BxI4gkQ+jTp/UinG16PqNktg3KhVeDbqJCkLix8U4=";
   };
 
   nativeBuildInputs = [dpkg autoPatchelfHook wrapGAppsHook3 makeWrapper];
